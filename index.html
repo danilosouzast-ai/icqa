@@ -2923,8 +2923,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     if(sr){
       a('Procure o item solicitado','O coletor mostra <b>qual item</b> você deve contar. Toque em um parecido e aperte o <b>botão amarelo</b>. Se não for ele, <b>não gera erro</b>: vá para o próximo.',function(){
         return bin(14,44,220,140,[A[0],[1,'#D9A441'],[1,'#D9A441'],A[2]],'S266A901','#a5dab8')+"<rect x='70' y='116' width='56' height='70' rx='6' fill='none' stroke='#f2c230' stroke-width='5'/>"+col(262,14,T(60,42,11,'Item solicitado')+prod(1,34,98,50,'#D9A441')+T(60,110,11,'4821'),'#fff',1)});
-      a('Digite a quantidade','Bipou o item certo? Digite <b>quantos iguais a ele</b> há no bin e aperte <b>ENT</b>. <b>Nenhum no bin</b>? Aperte <b>laranja</b> e a letra <b>N</b> (a tecla 2).',function(){
-        return bin(14,24,220,122,[A[0],[1,'#D9A441'],[1,'#D9A441'],A[2]],'S266A901','#a5dab8')+[1,2].map(function(i){return "<circle cx='"+(43+i*54)+"' cy='58' r='12' fill='#f2c230' stroke='"+K+"' stroke-width='1.6'/>"+T(43+i*54,63.5,15,i)}).join('')+col(262,14,T(60,46,12,'Quantidade')+R(24,54,72,36,'#fff',4)+T(60,81,25,'2'),'#fff')+cj([16,180,[['2'],['ENT','',52]]])+T(16,240,14,'Nenhum:','','start')+cj([88,217,[['','lar',46],['N']]])});
+      a('Digite a quantidade','Bipou o item certo? Digite <b>quantos iguais a ele</b> há no bin e aperte <b>ENT</b>. <b>Não achou o item no bin</b>? Aperte <b>laranja</b>, a letra <b>N</b> (a tecla 2) e <b>bipe o bin de novo</b>.',function(){
+        return bin(14,24,220,122,[A[0],[1,'#D9A441'],[1,'#D9A441'],A[2]],'S266A901','#a5dab8')+[1,2].map(function(i){return "<circle cx='"+(43+i*54)+"' cy='58' r='12' fill='#f2c230' stroke='"+K+"' stroke-width='1.6'/>"+T(43+i*54,63.5,15,i)}).join('')+col(262,14,T(60,46,12,'Quantidade')+R(24,54,72,36,'#fff',4)+T(60,81,25,'2'),'#fff')+cj([16,180,[['2'],['ENT','',52]]])+T(12,240,13,'Não achou:','','start')+cj([88,217,[['','lar',40],['N'],'>',['','ama',44]]])});
       a('Quando pedir recontagem','Passe tudo para o carrinho e <b>compare os 4 últimos dígitos</b> de cada item. Conte só os do código solicitado, devolva tudo e digite o <b>mesmo número duas vezes</b>. Um número errado repetido conta como erro.',function(){
         return col(14,14,T(60,46,12,'Item solicitado')+T(60,80,28,'4821')+T(60,102,11,'Conte de novo','#b3261e'),'#fff')+[['4821','#2e9e59','igual'],['4871','#d0453a','diferente']].map(function(q,i){var x=158+i*118;return R(x,42,108,166,'#fff',9,q[1])+prod(1,x+20,128,68,'#D9A441')+T(x+54,160,23,q[0],q[1])+T(x+54,190,15,q[2])}).join('')});
       a('O mesmo produto em vários bins','Às vezes o coletor pede o <b>mesmo produto, com o mesmo código</b>, em bins vizinhos, quase sempre com um só em cada: são itens de anistia. Viu outro igual ali perto? Já fique pronto, mas <b>confirme o endereço</b> no coletor.',function(){
@@ -4934,7 +4934,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O QR Code pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[3,4],dec:[1,2],t:150,sit:'*pre',drawer:true},
     {title:'Item danificado ou suspeita de roubo',goal:'Depois de bipar o bin, olhe com atenção o que há dentro dele. Se o problema for no item que você está contando (veja o código na etiqueta), abra o andon certo no menu (?). Se for de outro item, conte normalmente.',n:[3,4],dec:[1,2],t:150,sit:'*dmg'},
     {title:'Kit desfeito ou inseguro de contar',goal:'Observe o bin: um kit pode estar aberto, com as peças soltas, ou o bin pode ser inseguro para contar (líquido, vidro, objeto cortante). Abra o andon certo no menu (?). Se o kit for de outro item, com outro código, conte normalmente. Bin escuro: segure o botão amarelo e arraste o dedo para apontar a lanterna.',n:[3,4],dec:[1,2],t:150,sit:'*kit',dark:true},
-    {title:'Missão final',goal:'Trinta bins seguidos. Às vezes o coletor pede o mesmo produto, com o mesmo código, em bins vizinhos: repare na prateleira e já fique pronto para o próximo. A maioria é uma contagem tranquila, alguns estão vazios (laranja e N), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:1},
+    {title:'Missão final',goal:'Trinta bins seguidos. Às vezes o coletor pede o mesmo produto, com o mesmo código, em bins vizinhos: repare na prateleira e já fique pronto para o próximo. A maioria é uma contagem tranquila, alguns estão vazios (laranja, N e bipar o bin de novo), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:1},
     {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,drawer:true,type:'count',part:2},
     {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:3},
     {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,dark:true,type:'count',part:4},
@@ -5081,7 +5081,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     }
   }
   var ZA={o:false,d:false,t:null};
-  function zreset(){var ks=$('rScr');if(ks)ks.classList.remove('kfin');var bb=S&&S.bin,cc2=$('rCnt');if(ZA.d&&bb&&bb.cntHTML&&cc2)cc2.innerHTML=bb.cntHTML;ZA.o=false;ZA.d=false;clearTimeout(ZA.t);var o=$('rKeyO'),d=$('rKeyD');if(o)o.classList.remove('on');if(d)d.classList.remove('on');var l=$('rLamp');if(l)l.classList.remove('on');var od=$('rOrDot');if(od)od.classList.remove('on')}
+  function zreset(){var ks=$('rScr');if(ks&&!(S&&S.bin&&S.bin.semi))ks.classList.remove('kfin');var bb=S&&S.bin,cc2=$('rCnt');if(ZA.d&&bb&&bb.cntHTML&&cc2)cc2.innerHTML=bb.cntHTML;ZA.o=false;ZA.d=false;clearTimeout(ZA.t);var o=$('rKeyO'),d=$('rKeyD');if(o)o.classList.remove('on');if(d)d.classList.remove('on');var l=$('rLamp');if(l)l.classList.remove('on');var od=$('rOrDot');if(od)od.classList.remove('on')}
   function finScreen(){
     var b=S&&S.bin,cn=$('rCnt');if(!b||!cn)return;
     cn.innerHTML='<span class="kdesc2">Finalizar bin</span><span style="grid-column:1/-1">Bipe o bin <b style="display:inline">'+b.addr+'</b> com o botão amarelo para finalizar.</span>';cn.hidden=false;$('rScr').classList.add('kfin');
@@ -5099,6 +5099,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     var keys=document.querySelectorAll('#rKeys .zk');
     keys.forEach(function(k){k.addEventListener('click',function(){
       zpress(k);if(S&&S.board&&S.board.lg){S.board.lg.key([].map.call(k.childNodes,function(x){return x.nodeType===3?x.textContent:''}).join('').trim());return}var b=S&&S.bin;if(!b)return;
+      if(k.id!=='rKeyY')semVolta();
       var p=b.phase,lt=k.querySelector('i');
       if(ZA.o&&lt&&lt.textContent==='N'){semItem();return}
       /* dá para digitar com os itens fora do bin; o ENT é que espera tudo voltar */
@@ -5111,7 +5112,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       if(k.id==='rKeyO'){
         ZA.o=true;ZA.d=false;k.classList.add('on');$('rLamp').classList.add('on');$('rKeyD').classList.remove('on');
         clearTimeout(ZA.t);ZA.t=setTimeout(function(){zreset();zhints(S&&S.bin?S.bin.phase:'')},7000);
-        say(p==='scan'||p==='done'?'Bipe o bin primeiro.':'Luz laranja acesa: modo das letras. N (a tecla 2) informa que não há nenhum item pedido no bin.');zhints(p);return;
+        say(p==='scan'||p==='done'?'Bipe o bin primeiro.':'Luz laranja acesa: modo das letras. N (a tecla 2) informa que você não achou o item no bin. Depois, bipe o bin de novo.');zhints(p);return;
       }
       if(k.id==='rKeyD'){
         if(ZA.o&&p==='final'){ZA.d=true;$('rKeyD').classList.add('on');finScreen();say('Laranja + D. Agora bipe o bin com o botão amarelo.');zhints(p)}
@@ -5389,6 +5390,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function drop(it,z){
     /* SRC: os produtos vão do bin para o carrinho e voltam, sem contar erro */
+    semVolta();
     var b=S.bin,from=it.loc,si=z&&/^s[0-9]$/.test(z)?parseInt(z.slice(1),10):-1;
     if(z==='bin'?from==='bin':si<0||from==='tray'&&it.s===si)return;
     if(si>=0&&stackItems(si).length>=CAP){si=freeStack();if(si<0)return}
@@ -5415,13 +5417,25 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   /* o item danificado também está no sistema: vale a contagem com ele */
   function certa(b,v){return v===b.n||b.sit==='damaged'&&!b.sitOther&&v===b.n+1}
-  /* laranja + N: não há nenhum item pedido no bin; vale como quantidade 0 */
+  /* laranja + N: não achou o item pedido no bin. O coletor pede para bipar o bin de novo, e só aí vale, como quantidade 0 */
   function semItem(){
     var b=S.bin,p=b.phase;zreset();
     if(p==='scan'||p==='done'){say('Bipe o bin primeiro.');return}
     if(b.recount&&p!=='qty'){say('Recontagem: tire tudo do bin, confira os códigos e devolva antes de informar.');return}
     if(b.hand){b.hand.el.classList.remove('hand');b.hand=null}
-    b.phase='qty';b.q='0';showQty();confirmQty();
+    if(p==='hand')b.phase='pick';
+    b.semi=true;ui();
+    var cn=$('rCnt');cn.innerHTML='<span class="kdesc2">Item não encontrado</span><span style="grid-column:1/-1">Bipe o bin <b style="display:inline">'+b.addr+'</b> de novo, com o botão amarelo, para confirmar.</span>';cn.hidden=false;$('rScr').classList.add('kfin');
+    say('Laranja + N. Agora bipe o bin de novo com o botão amarelo.');
+  }
+  /* qualquer outra ação antes de bipar volta para a tela de antes */
+  function semVolta(){
+    var b=S&&S.bin;if(!b||!b.semi)return;
+    b.semi=false;$('rScr').classList.remove('kfin');if(b.cntHTML)$('rCnt').innerHTML=b.cntHTML;
+  }
+  function semBipa(){
+    var b=S&&S.bin;if(!b||!b.semi)return false;
+    semVolta();b.phase='qty';b.q='0';showQty();confirmQty();return true;
   }
   function confirmQty(){
     var b=S&&S.bin;
@@ -5447,7 +5461,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     b.phase='final';ui();finish();
   }
   function quick(it){
-    var b=S.bin,p=b.phase;
+    semVolta();var b=S.bin,p=b.phase;
     if(MODE==='src'&&p==='pick'&&b.recount&&!b.tookAll){note('Recontagem: arraste os produtos para o carrinho, um a um, ou toque em Tirar tudo para o carrinho.','bad');return}
     if(MODE==='src'&&p==='pick'&&!it.done){pickItem(it);return}
     if(MODE==='src'&&p==='hand'&&!it.done){
@@ -5643,6 +5657,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   $('rScan').addEventListener('click',function(){
     if(S&&S.board){boardScan();return}
     var b=S&&S.bin;if(!b)return;
+    if(semBipa())return;
     if(b.phase==='qty'){say('Digite a quantidade no teclado do coletor e aperte ENT.');return}
     if(b.phase==='hand'&&MODE==='src'){beep&&0;var cb=$('rCodes').querySelector('button');if(cb)cb.click();return}
     if(b.phase==='pick'||b.phase==='hand'){toggleTorch();return}
@@ -5666,7 +5681,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     b.phase='pick';$('rScr').classList.add('kscan');var cn=$('rCnt');
     var tg=b.items.filter(function(x){return x.d.ok})[0],pc=(tg&&tg.el.style.getPropertyValue('--c'))||'#cbd5dc';
     cn.innerHTML='<div class="kpic" style="grid-column:1/-1;justify-self:center;width:64px;height:64px;--c:'+pc+'">'+prodSvg(b.desc)+'</div><span class="kdesc2">Contar só este item</span><span>Produto</span><b>'+b.desc+'</b><span>Código termina em</span><b>…'+b.want+'</b>';cn.hidden=false;b.cntHTML=cn.innerHTML;
-    b.tookAll=!b.drawer;$('rTake').parentNode.style.display=b.drawer?'':'none';if(b.drawer)say('Bin certo! É uma gaveta: vire tudo no carrinho e veja o produto no coletor. Bipe até achar o certo.');else say(b.items.length?'Bin certo! Veja o produto no coletor. Toque em um item parecido e bipe até achar o certo.':'Bin certo! Não há nenhum item? Aperte o botão laranja e a letra N (tecla 2).');showSit(b);ui();
+    b.tookAll=!b.drawer;$('rTake').parentNode.style.display=b.drawer?'':'none';if(b.drawer)say('Bin certo! É uma gaveta: vire tudo no carrinho e veja o produto no coletor. Bipe até achar o certo.');else say(b.items.length?'Bin certo! Veja o produto no coletor. Toque em um item parecido e bipe até achar o certo.':'Bin certo! Não há nenhum item? Aperte o botão laranja, a letra N (tecla 2) e bipe o bin de novo.');showSit(b);ui();
   });
   (function(){
     function tk(){var d=new Date(),e=$('rClock');if(e)e.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -5739,7 +5754,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     checkAllBack();ui();
     }});
   }
-  $('rTake').addEventListener('click',function(){var b=S&&S.bin;if(!b)return;var f=b.items.some(function(x){return x.loc!=='bin'});if(b.phase==='pick'&&!(b.drawer&&!b.recount&&f)){b.drawer&&(b.tookAll=false);takeAll()}else if(b.phase==='return'||b.drawer)returnAll()});
+  $('rTake').addEventListener('click',function(){var b=S&&S.bin;if(!b)return;semVolta();var f=b.items.some(function(x){return x.loc!=='bin'});if(b.phase==='pick'&&!(b.drawer&&!b.recount&&f)){b.drawer&&(b.tookAll=false);takeAll()}else if(b.phase==='return'||b.drawer)returnAll()});
   $('rFlip').addEventListener('click',flip);
   $('rFinish').addEventListener('click',finish);
   $('rExit').addEventListener('click',exitGame);
@@ -5749,7 +5764,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     $('rKeyY').classList.toggle('on',on);say(on?'Lanterna ligada.':'Lanterna desligada.');return true;
   }
   $('rTorch').addEventListener('click',toggleTorch);
-  $('rKeyY').addEventListener('click',function(){beep();beam();if(S&&S.board){boardScan();return}var q=S&&S.bin&&S.bin.phase;if(q==='hand'){bip(0);return}if(q!=='pick')$('rScan').click()});
+  $('rKeyY').addEventListener('click',function(){beep();beam();if(S&&S.board){boardScan();return}if(semBipa())return;var q=S&&S.bin&&S.bin.phase;if(q==='hand'){bip(0);return}if(q!=='pick')$('rScan').click()});
   window.addEventListener('hashchange',function(){if(S&&!S.over&&document.body.getAttribute('data-view')!=='src'){clearTimers();S.over=true;S.bin=null;unfull();intro()}});
   ui();intro();
 })();
