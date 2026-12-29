@@ -3419,7 +3419,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function showQty(){
     var b=S&&S.bin,cn=$('bCnt');if(!b||!cn)return;
-    cn.innerHTML=(MODE==='src'?'<span class="kdesc2">'+b.desc+' · …'+b.want+'</span>':'<span class="kdesc2">Quantidade</span>')+'<span style="grid-column:1/-1;text-align:center;font:700 1.9rem/1.2 \'Barlow Condensed\',sans-serif;letter-spacing:.08em">'+(b.q||'_')+'</span><span style="grid-column:1/-1;text-align:center;font-size:.8em">Digite no teclado e aperte ENT</span>';
+    cn.innerHTML=(MODE==='src'?'<span class="kdesc2">'+b.desc+' · …'+b.want+'</span>':'<span class="kdesc2">Quantidade</span>')+'<output class="palq" aria-label="Quantidade">'+(b.q||'')+'</output><span class="palqt">Digite a quantidade e aperte ENT</span>';
     cn.hidden=false;b.cntHTML=cn.innerHTML;
   }
   /* o item danificado também está no sistema: vale a contagem com ele */
@@ -5422,7 +5422,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function showQty(){
     var b=S&&S.bin,cn=$('rCnt');if(!b||!cn)return;
-    cn.innerHTML=(MODE==='src'?'<span class="kdesc2">'+b.desc+' · …'+b.want+'</span>':'<span class="kdesc2">Quantidade</span>')+'<span style="grid-column:1/-1;text-align:center;font:700 1.9rem/1.2 \'Barlow Condensed\',sans-serif;letter-spacing:.08em">'+(b.q||'_')+'</span><span style="grid-column:1/-1;text-align:center;font-size:.8em">Digite no teclado e aperte ENT</span>';
+    cn.innerHTML=(MODE==='src'?'<span class="kdesc2">'+b.desc+' · …'+b.want+'</span>':'<span class="kdesc2">Quantidade</span>')+'<output class="palq" aria-label="Quantidade">'+(b.q||'')+'</output><span class="palqt">Digite a quantidade e aperte ENT</span>';
     cn.hidden=false;b.cntHTML=cn.innerHTML;
   }
   /* o item danificado também está no sistema: vale a contagem com ele */
@@ -5790,6 +5790,7 @@ window.icqaInteiro=(function(){
   function can(x,y){return p("M"+x+" "+(y+3)+" V"+(y+31)+" Q"+(x+9)+" "+(y+37)+" "+(x+18)+" "+(y+31)+" V"+(y+3)+"Z","#1e7fc2")+p("M"+x+" "+(y+12)+" Q"+(x+9)+" "+(y+20)+" "+(x+18)+" "+(y+9)+" V"+(y+16)+" Q"+(x+9)+" "+(y+27)+" "+x+" "+(y+19)+"Z","#fff","stroke='none'")+"<rect x='"+x+"' y='"+(y+3)+"' width='18' height='31' fill='url(#pcyl)'/><ellipse cx='"+(x+9)+"' cy='"+(y+3)+"' rx='9' ry='2.8' fill='#dfe5e9' stroke='#1b2630' stroke-width='1.1'/><ellipse cx='"+(x+9)+"' cy='"+(y+3)+"' rx='3' ry='1' fill='#8b969e'/>"}
   function roll(x,y){return "<circle cx='"+x+"' cy='"+y+"' r='15.5' fill='#fbfcfc' stroke='#9aa5ad' stroke-width='1.1'/><circle cx='"+x+"' cy='"+y+"' r='11.5' fill='none' stroke='#d9dfe3'/><circle cx='"+x+"' cy='"+y+"' r='8' fill='none' stroke='#d9dfe3'/><circle cx='"+x+"' cy='"+y+"' r='4.6' fill='#6b5236' stroke='#b08d63' stroke-width='1.6'/>"}
   function soap(x,y,c){return p("M"+x+" "+y+" L"+(x+7)+" "+(y-5)+" H"+(x+84)+" L"+(x+78)+" "+y+"Z","#f7f9fa")+p("M"+x+" "+y+" H"+(x+78)+" V"+(y+20)+" H"+x+"Z",c)+p("M"+(x+78)+" "+y+" L"+(x+84)+" "+(y-5)+" V"+(y+15)+" L"+(x+78)+" "+(y+20)+"Z","#5d6972")+"<ellipse cx='"+(x+27)+"' cy='"+(y+10)+"' rx='21' ry='7' fill='#fff' opacity='.92'/>"+t(x+27,y+12.6,6.8,"#41505b","SABONETE")}
+  function selo(x,y,g){return "<g transform='translate("+x+" "+y+") rotate("+(g||0)+")'><rect x='-17' y='-5.500' width='34' height='11' fill='#d8232a' stroke='#fff' stroke-width='1.300'/><text y='3' font-size='8' font-weight='800' font-family='sans-serif' text-anchor='middle' fill='#fff'>LACRE</text></g>"}
   function cel(x){return "<rect x='"+x+"' y='30' width='5' height='4' rx='1' fill='#d5dbe0' stroke='#1b2630' stroke-width='.8'/><rect x='"+(x-3)+"' y='33' width='11' height='35' rx='1.6' fill='#23282d' stroke='#0e1216'/><rect x='"+(x-3)+"' y='33' width='11' height='11' rx='1.6' fill='#d98a35'/><rect x='"+(x-3)+"' y='33' width='11' height='35' fill='url(#pcyl)'/>"}
   var D={
   'Pack de 6 latas':p("M12 58 L20 47 H92 L98 58Z","#8a6536")+[24,45,67].map(function(x){return can(x,17)}).join("")+[17,40,63+3].map(function(x){return can(x,28)}).join("")+p("M12 62 H98 V78 H12Z","#c1935a")+t(55,73.5,8.5,"#7a2119","PACK 6 LATAS")+p("M12 64 V24 Q13 14 26 13 H84 Q97 14 98 24 V64Z","#d8ecf7","stroke='#f4fbff' stroke-width='1.3' opacity='.3'")+l("M18 22 V54","#ffffff",1.6),
@@ -5800,12 +5801,13 @@ window.icqaInteiro=(function(){
   'Livro de romance':p("M26 12 L78 8 L84 12 V76 L32 80Z","#f3ecd8")+p("M24 11 L78 7 V74 L24 78Z","#2f6fb5")+p("M24 11 L31 10.5 V77.5 L24 78Z","#1f4d80","stroke='none'")+p("M38 20 L70 17.6 V29 L38 31.4Z","#fff","stroke='none'")+t(54,28,8.5,"#1f4d80","AMOR",-4)+p("M54 66 Q38 54 40 45 Q46 37 54 46 Q62 36 68 44 Q70 54 54 66Z","#e5534b","stroke='none'"),
   'Jogo de taças na caixa':p("M15 36 L25 26 H101 L95 36Z","#dcb27a")+p("M15 36 H95 V79 H15Z","#c1935a")+p("M95 36 L101 26 V69 L95 79Z","#9b7340")+p("M48 36 L55 26 H65 L60 36Z M48 36 H60 V47 H48Z","#f4efd9","stroke='#a89a6c' stroke-width='.9'")+t(42,63,8,"#7a2119","TAÇAS")+"<g transform='translate(74 57) scale(1.5)' fill='none' stroke='#8f2f24' stroke-width='1.2'><path d='M0 0H8L6 5Q4 7 2 5ZM4 6.5V10M1.5 10.5H6.5'/></g>",
   'Caneca branca e verde':l("M72 40 Q92 38 91 54 Q90 68 71 66","#1b2630",10)+l("M72 40 Q92 38 91 54 Q90 68 71 66","#e6ebee",7)+p("M27 26 H74 L72 71 Q70 79 50.5 79 Q31 79 29.5 71Z","#e6ebee")+p("M28.5 50 H73 L72.5 60 H29Z","#2f8f83","stroke='none'")+l("M34 34 L35 71","#fff",2.4)+"<ellipse cx='50.5' cy='26' rx='23.5' ry='6' fill='#fff' stroke='#1b2630' stroke-width='1.3'/><ellipse cx='50.5' cy='27' rx='19' ry='4' fill='#7e8b94'/>",
-  'Celular na caixa':p("M34 8 L80 8 L84 12 V79 H38 L34 75Z","#c4ccd2")+p("M34 8 H79 V75 H34Z","#fbfcfc")+p("M43 17 H70 V60 H43Z","#1f2830","stroke='#0e1419' stroke-width='1'")+p("M45 20 H68 V57 H45Z","#6b7fe0","stroke='none'")+p("M45 20 H68 L45 45Z","#a9b7ff","stroke='none' opacity='.7'")+t(56.5,70,7,"#59646c","SMART")+p("M33 38 H80 V43 H33Z","#d8453a","stroke='#8d1f18' stroke-width='.7' opacity='.75'"),
-  'Fone na embalagem':p("M24 8 H86 L84 78 H26Z","#2f6fb5")+p("M24 8 H86 L85.6 22 H24.5Z","#f2c230","stroke='none'")+"<ellipse cx='55' cy='14' rx='7' ry='2.6' fill='#1a110a'/>"+t(55,32,8,"#fff","FONE BT")+p("M34 38 Q35 35 39 35 H72 Q76 35 76 39 L75 68 Q75 72 71 72 H39 Q35 72 35 68Z","#dcecf6","stroke='#7f98a8' stroke-width='1.2' opacity='.8'")+l("M43 60 Q43 41 55 41 Q67 41 67 60","#1d2126",4.5)+p("M38 55 H47 V69 H38ZM63 55 H72 V69 H63Z","#23272d")+l("M39 40 L50 38","#fff",1.6),
-  'Caixa lacrada':p("M18 36 L28 26 H98 L92 36Z","#d9b078")+p("M18 36 H92 V79 H18Z","#c1935a")+p("M92 36 L98 26 V69 L92 79Z","#9b7340")+p("M49 36 L56 26 H68 L61 36Z M49 36 H61 V52 H49Z","#f4efd9","stroke='#a89a6c' stroke-width='.9'")+t(55,67,7,"#7a2119","LACRADO")+"<rect x='36' y='60' width='38' height='10' fill='none' stroke='#7a2119' stroke-width='1'/>"
+  'Celular na caixa':p("M34 8 L80 8 L84 12 V79 H38 L34 75Z","#c4ccd2")+p("M34 8 H79 V75 H34Z","#fbfcfc")+p("M43 17 H70 V60 H43Z","#1f2830","stroke='#0e1419' stroke-width='1'")+p("M45 20 H68 V57 H45Z","#6b7fe0","stroke='none'")+p("M45 20 H68 L45 45Z","#a9b7ff","stroke='none' opacity='.7'")+t(56.5,70,7,"#59646c","SMART")+selo(56.5,12.5),
+  'Fone na embalagem':p("M24 8 H86 L84 78 H26Z","#2f6fb5")+p("M24 8 H86 L85.6 22 H24.5Z","#f2c230","stroke='none'")+"<ellipse cx='55' cy='14' rx='7' ry='2.6' fill='#1a110a'/>"+t(55,32,8,"#fff","FONE BT")+p("M34 38 Q35 35 39 35 H72 Q76 35 76 39 L75 68 Q75 72 71 72 H39 Q35 72 35 68Z","#dcecf6","stroke='#7f98a8' stroke-width='1.2' opacity='.8'")+l("M43 60 Q43 41 55 41 Q67 41 67 60","#1d2126",4.5)+p("M38 55 H47 V69 H38ZM63 55 H72 V69 H63Z","#23272d")+l("M39 40 L50 38","#fff",1.6)+selo(55,75),
+  'Relógio na caixa':p("M12 34 L22 24 H104 L96 34Z","#d9b078")+p("M12 34 H96 V79 H12Z","#c1935a")+p("M96 34 L104 24 V69 L96 79Z","#9b7340")+selo(54,34)+"<g transform='translate(54 60)' fill='none' stroke='#5a3a17' stroke-width='1.800'><circle r='8'/><path d='M0 -4.500V0L3.500 2M-4 -7L-3 -13H3L4 -7M-4 7L-3 13H3L4 7'/></g>"+t(27,73,6,"#5a3a17","1 UN.")+t(80,73,6,"#5a3a17","RELÓGIO"),
+  'Arroz em saco':p("M22 14 Q46 9 86 13 L84 20 Q94 40 88 60 Q90 70 86 79 H24 Q15 60 20 44 Q16 28 24 20Z","#f3f6f8")+p("M22 14 Q46 9 86 13 L84 20 Q52 17 24 20Z","#c8372d")+p("M20 36 Q55 30 90 37 L90 54 Q55 48 19.500 54Z","#c8372d","stroke='none'")+t(55,47.5,13,"#fff","ARROZ")+t(55,68,8,"#59646c","5 KG")
   },svg={};
   for(var k in D)svg[k]="<g transform='translate(.5 14) scale(.5)'><ellipse cx='55' cy='79.5' rx='44' ry='4' fill='#000' opacity='.35'/>"+D[k]+"</g>";
-  return {svg:svg,de:{'pack de 6 latas aberto':'Pack de 6 latas','cartela de 4 pilhas aberta':'Cartela com 4 pilhas','pacote de papel higiênico aberto':'Papel higiênico com 4 rolos','kit de 3 sabonetes aberto':'Kit com 3 sabonetes','lata amassada':'Lata de milho','livro rasgado':'Livro de romance','caixa esmagada e rasgada':'Jogo de taças na caixa','caneca quebrada':'Caneca branca e verde','caixa de celular aberta e vazia':'Celular na caixa','embalagem cortada e sem o produto':'Fone na embalagem','caixa com o lacre cortado e vazia':'Caixa lacrada'}};
+  return {svg:svg,de:{'pack de 6 latas aberto':'Pack de 6 latas','cartela de 4 pilhas aberta':'Cartela com 4 pilhas','pacote de papel higiênico aberto':'Papel higiênico com 4 rolos','kit de 3 sabonetes aberto':'Kit com 3 sabonetes','lata amassada':'Lata de milho','livro rasgado':'Livro de romance','caixa esmagada':'Jogo de taças na caixa','saco de arroz rasgado':'Arroz em saco','caneca quebrada':'Caneca branca e verde','caixa de celular aberta e vazia':'Celular na caixa','embalagem cortada e sem o produto':'Fone na embalagem','caixa com o lacre cortado e vazia':'Relógio na caixa'}};
 })();
 /* itens com problema: k = damaged, theft ou kit; devolve [desenho, descrição] */
 window.icqaDec=function(k,i){
@@ -5816,6 +5818,8 @@ window.icqaDec=function(k,i){
   function can(x,y){return p("M"+x+" "+(y+3)+" V"+(y+31)+" Q"+(x+9)+" "+(y+37)+" "+(x+18)+" "+(y+31)+" V"+(y+3)+"Z","#1e7fc2")+p("M"+x+" "+(y+12)+" Q"+(x+9)+" "+(y+20)+" "+(x+18)+" "+(y+9)+" V"+(y+16)+" Q"+(x+9)+" "+(y+27)+" "+x+" "+(y+19)+"Z","#fff","stroke='none'")+"<rect x='"+x+"' y='"+(y+3)+"' width='18' height='31' fill='url(#pcyl)'/><ellipse cx='"+(x+9)+"' cy='"+(y+3)+"' rx='9' ry='2.8' fill='#dfe5e9' stroke='#1b2630' stroke-width='1.1'/><ellipse cx='"+(x+9)+"' cy='"+(y+3)+"' rx='3' ry='1' fill='#8b969e'/>"}
   function roll(x,y){return "<circle cx='"+x+"' cy='"+y+"' r='15.5' fill='#fbfcfc' stroke='#9aa5ad' stroke-width='1.1'/><circle cx='"+x+"' cy='"+y+"' r='11.5' fill='none' stroke='#d9dfe3'/><circle cx='"+x+"' cy='"+y+"' r='8' fill='none' stroke='#d9dfe3'/><circle cx='"+x+"' cy='"+y+"' r='4.6' fill='#6b5236' stroke='#b08d63' stroke-width='1.6'/>"}
   function soap(x,y,c){return p("M"+x+" "+y+" L"+(x+7)+" "+(y-5)+" H"+(x+84)+" L"+(x+78)+" "+y+"Z","#f7f9fa")+p("M"+x+" "+y+" H"+(x+78)+" V"+(y+20)+" H"+x+"Z",c)+p("M"+(x+78)+" "+y+" L"+(x+84)+" "+(y-5)+" V"+(y+15)+" L"+(x+78)+" "+(y+20)+"Z","#5d6972")+"<ellipse cx='"+(x+27)+"' cy='"+(y+10)+"' rx='21' ry='7' fill='#fff' opacity='.92'/>"+t(x+27,y+12.6,6.8,"#41505b","SABONETE")}
+  /* metade do lacre vermelho de segurança, com a ponta rasgada (lado 0: esquerda, 1: direita) */
+  function SELO(x,y,g,d){return "<g transform='translate("+x+" "+y+") rotate("+g+")'><path d='"+(d?"M-7 -5 L-11 -2 L-6 0 L-11 3 L-8 5.500 H11 V-5Z":"M-11 -5 H7 L11 -2 L6 0 L11 3 L8 5.500 H-11Z")+"' fill='#d8232a' stroke='#fff' stroke-width='1.300' stroke-linejoin='round'/><text x='"+(d?2:-2.500)+"' y='3' font-size='7.500' font-weight='800' font-family='sans-serif' text-anchor='middle' fill='#fff'>"+(d?"CRE":"LA")+"</text></g>"}
   var sh="<ellipse cx='55' cy='79.5' rx='44' ry='4' fill='#000' opacity='.35'/>",A={
   kit:[
     ["pack de 6 latas aberto",
@@ -5854,12 +5858,18 @@ window.icqaDec=function(k,i){
       +l("M52 9 L49 19 L57 25 L48 33 L58 42 L50 50 L61 58 L56 66 L62 73","#fffaf0",2.4)
       +p("M31 22 L46 19.5 L46.5 24 L50 26.5 L32.5 30Z","#fff","stroke='none'")+t(39.5,27.6,5,"#1f4d80","AMOR",-9)+p("M38 45 Q42 38 46 45 Q50 40 51 47 Q50 54 44 59 Q36 53 38 45Z","#e5534b","stroke='none'")
       +p("M70 66 L88 58 L92 63 L99 62 L103 74 L96 73 L91 79 L74 78Z","#fbf6e6")+l("M77 69 L90 64 M78 73 L94 67 M82 76 L92 72","#a79d82",1)+p("M78 52 L88 46 L90 52 L83 57Z","#2f6fb5")+l("M78 52 L83 57 L90 52","#fffaf0",1.5)],
-    ["caixa esmagada e rasgada",
-      p("M12 40 L24 28 L47 33 L58 22 L77 31 L97 26 L101 44 L97 78 L15 78Z","#c1935a")
-      +p("M12 40 L24 28 L47 33 L58 22 L77 31 L97 26 L101 44 L82 40 L66 47 L52 38 L33 46Z","#dcb27a")+l("M33 46 L38 58 L30 66 M66 47 L61 57 L68 66 M82 40 L86 52","#7d5a30",1.5)
-      +p("M40 52 L49 49 L55 55 L64 53 L66 63 L58 71 L48 68 L41 70 L37 61Z","#22160b","stroke='#6b4a1f' stroke-width='1'")+p("M43 58 Q50 53 60 58 L59 66 L49 66Z","#8fc6e6","stroke='#2b6b91' stroke-width='.9'")
-      +p("M37 61 L32 55 L40 52ZM64 53 L72 50 L66 63Z","#e9c794")+p("M15 78 L14 66 Q26 60 33 70 L36 78Z","#6f4d26","opacity='.55'")
-      +"<g transform='translate(78 60) rotate(9)' fill='none' stroke='#8f2f24' stroke-width='1.3'><path d='M0 0H8L6 5Q4 7 2 5ZM4 6.5V10M1.5 10.5H6.5M4.5 0L3 2.5L5 4'/></g>"],
+    ["caixa esmagada",
+      p("M10 44 L22 34 L44 41 L56 50 L70 37 L95 33 L102 41 L90 48 L16 53Z","#dcb27a")+p("M10 44 L30 50 L50 60 L68 50 L92 45 L96 79 L70 77 L52 80 L15 79Z","#c1935a")+p("M92 45 L102 41 L103 66 L96 79Z","#9b7340")
+      +p("M30 50 L50 60 L68 50 L62 64 L52 69 L40 63Z","#000","stroke='none' opacity='.28'")+p("M44 41 L56 50 L70 37 L66 48 L50 58 L36 50Z","#000","stroke='none' opacity='.2'")
+      +p("M47 43.5 L56 50 L62 45 L61 52.500 L60 66 L54 63 L48 66 L48.500 58Z","#f4efd9","stroke='#a89a6c' stroke-width='.9'")
+      +l("M14 60 L24 64 L20 72 M30 50 L34 60 M68 50 L74 60 L70 68 M92 58 L84 62 L88 70 M22 34 L28 43 M95 33 L84 41","#6b4a1f",1.5)+l("M50 60 L46 68 L52 74","#6b4a1f",1.3)
+      +t(31,75,7,"#7a2119","TAÇAS",4)+"<g transform='translate(78 62) rotate(12) scale(1.1)' fill='none' stroke='#8f2f24' stroke-width='1.3'><path d='M0 0H8L6 5Q4 7 2 5ZM4 6.5V10M1.5 10.5H6.5M4.5 0L3 2.5L5 4'/></g>"],
+    ["saco de arroz rasgado",
+      p("M22 14 Q40 9 74 13 L72 20 Q82 34 78 50 Q80 66 74 78 H24 Q15 60 20 44 Q16 28 24 20Z","#f3f6f8")+p("M22 14 Q40 9 74 13 L72 20 Q48 17 24 20Z","#c8372d")+l("M26 16.500 Q46 13 70 16","#ffd9d2",1)
+      +p("M20 30 Q48 25 80 31 L80 45 Q48 40 19.500 46Z","#c8372d","stroke='none'")+t(47,40.5,11,"#fff","ARROZ")
+      +p("M46 52 L56 49 L62 54 L74 51 L78 58 L73 62 L77 70 L74 78 H48 L52 70 L44 64 L50 58Z","#d8d2bd","stroke='#fff' stroke-width='1.6'")
+      +p("M52 60 Q62 55 73 60 Q80 70 92 73 Q104 76 105 80 H44 Q50 72 52 60Z","#fdfbf0","stroke='#b9b08e' stroke-width='1'")
+      +l("M57 63h2M64 61l2 1M70 64l1.500 1.500M60 68l2-1M67 69h2M74 71l2 1M55 74h2M62 75l2-1M70 76h2M79 75l2 .5M86 77h2M93 77l2 .5M50 78h2M99 79h1.500","#a89c74",1.2)+l("M36 80h1.500M107 79h1M31 81h1.500","#fdfbf0",1.8)+l("M27 50 Q25 62 29 73","#c6d0d6",1.5)],
     ["caneca quebrada",
       p("M27 30 L38 27 L43 36 L52 29 L58 40 L68 31 L73 35 L71 70 Q70 78 50 79 Q31 78 30 70Z","#e6ebee")+p("M27 30 L38 27 L43 36 L52 29 L58 40 L68 31 L73 35 L72.6 41 L58 47 L52 36 L43 43 L37 34 L27.6 37Z","#a7b2ba","stroke='#6e7981' stroke-width='.8'")
       +p("M29 53 H72 L71.5 61 H29.5Z","#2f8f83","stroke='none'")+l("M43 43 L46 54 L41 63 L45 74 M58 47 L61 58","#3a444c",1.4)+l("M34 42 L35 70","#fff",2.4)
@@ -5868,22 +5878,23 @@ window.icqaDec=function(k,i){
   ],
   theft:[
     ["caixa de celular aberta e vazia",
-      p("M8 60 L52 52 L58 74 L14 79Z","#f5f7f8")+p("M8 60 L52 52 L53 56 L9 64Z","#cfd6db","stroke='none'")+p("M15 66 L51 59.5 L55 71 L18 76Z","#dfe5e8","stroke='#9aa5ad' stroke-width='.9'")
-      +p("M20 67.5 L47 62.5 L50 70 L22.5 74Z","#3b444b","stroke='#1b2630' stroke-width='.9'")+l("M23 72.5 L49 68.5","#59646c",1)
-      +p("M62 14 L98 18 L94 76 L58 74Z","#fbfcfc")+p("M58 74 L62 14 L58 16 L54 73Z","#c4ccd2")+p("M70 25 L90 27 L87.5 62 L67.5 60Z","#1f2830","stroke='#0e1419' stroke-width='1'")+p("M72 28 L88 29.5 L86 58 L70 56.5Z","#6b7fe0","stroke='none'")+p("M72 28 L88 29.5 L70.6 48Z","#a9b7ff","stroke='none' opacity='.7'")+t(77,70,5,"#59646c","SMART",4)
-      +p("M27 52 L36 47 L41 50 L46 45 L49 53Z","#d8453a","stroke='#8d1f18' stroke-width='.9'")+p("M54 35 L59 36 L56 41 L59 46 L53 45Z","#d8453a","stroke='#8d1f18' stroke-width='.9'")],
+      p("M64 5 L103 9 L99 68 L60 65Z","#fbfcfc")+p("M60 65 L64 5 L59 8 L55 64Z","#c4ccd2")+p("M73 15 L95 17 L92 50 L70.500 48Z","#1f2830","stroke='#0e1419' stroke-width='1'")+p("M75 18 L93 19.500 L90.500 47 L73 45.500Z","#6b7fe0","stroke='none'")+p("M75 18 L93 19.500 L73.500 38Z","#a9b7ff","stroke='none' opacity='.7'")+t(80,60,6,"#59646c","SMART",4)
+      +p("M4 45 L56 38 L72 70 L16 80Z","#fbfcfc")+p("M4 45 L16 80 V83 L3 49Z","#aab4bb")+p("M16 80 L72 70 V73.500 L16 83.500Z","#c4ccd2")
+      +p("M11 48.500 L53 42.500 L65 67.500 L19 75.500Z","#eceff1","stroke='#9aa5ad' stroke-width='.9'")+p("M17 51.500 L49.500 46.800 L58.500 65.500 L23.500 71.500Z","#7f8b94","stroke='#5d6972' stroke-width='1'")+p("M20 55.500 L50.500 51 L58.500 65.500 L23.500 71.500Z","#a9b4bb","stroke='none'")
+      +"<path d='M22 57.500 L49.500 53.300 L55 63.800 L25.500 69Z' fill='none' stroke='#fff' stroke-width='1.300' stroke-dasharray='3 2.200'/>"
+      +SELO(28,39,-8,0)+SELO(62,30,8,1)],
     ["embalagem cortada e sem o produto",
-      p("M24 8 H86 L84 78 H26Z","#2f6fb5")+p("M24 8 H86 L85.6 22 H24.5Z","#f2c230","stroke='none'")+"<ellipse cx='55' cy='14' rx='7' ry='2.6' fill='#1a110a'/>"+t(55,32,8,"#fff","FONE BT")
-      +p("M34 38 Q35 35 39 35 H72 Q76 35 76 39 L75 68 Q75 72 71 72 H39 Q35 72 35 68Z","#dcecf6","stroke='#7f98a8' stroke-width='1.2' opacity='.55'")
-      +l("M43 60 Q43 42 55 42 Q67 42 67 60","#24517f",3)+p("M39 57 H46 V67 H39ZM64 57 H71 V67 H64Z","#24517f","stroke='none'")
-      +p("M36 44 L49 48 L45 55 L57 58 L53 65 L68 70 L62 76 L48 73 L36 66Z","#14202b","stroke='#e9f3f9' stroke-width='1.6'")+p("M49 48 L62 41 L64 50 L57 58 L45 55Z","#f2f9fd","stroke='#8fa7b5' stroke-width='1' opacity='.85'")+l("M52 50 L61 45","#fff",1.4)
-      +p("M88 72 L98 66 L102 73 L93 78Z","#eaf5fb","stroke='#8fa7b5' stroke-width='1' opacity='.9'")],
+      p("M8 8 H68 V79 H8Z","#2f6fb5")+p("M8 8 H68 V22 H8Z","#f2c230","stroke='none'")+"<ellipse cx='38' cy='13' rx='7' ry='2.400' fill='#1a110a'/>"+t(38,20.800,5.5,"#1b2630","BLUETOOTH")+t(38,31,8,"#fff","FONE BT")
+      +p("M15 35 H61 V73 H15Z","#e9eef1","stroke='#8b98a1' stroke-width='1.2'")+p("M15 35 H61 L58 38.500 H18.500 V73 H15Z","#8b98a1","stroke='none' opacity='.7'")
+      +"<g fill='#cfd7dc' stroke='#7d8a93' stroke-width='1.200' stroke-dasharray='3 2'><path d='M25 57 Q24 41 38 41 Q52 41 51 57 L47 57 Q47 46 38 46 Q29 46 29 57Z'/><rect x='21.500' y='55' width='10' height='14' rx='3'/><rect x='44.500' y='55' width='10' height='14' rx='3'/></g>"
+      +p("M61 35 L98 25 L103 64 L61 73Z","#e3f1f8","stroke='#6f8b9b' stroke-width='1.3' opacity='.78'")+p("M69 41 Q80 34 91 37 L93 57 Q82 64 69 63Z","#fff","stroke='#8fa7b5' stroke-width='.9' opacity='.6'")+l("M72 45 L86 40","#fff",2)
+      +SELO(12,52,90,0)+SELO(97,37,84,1)],
     ["caixa com o lacre cortado e vazia",
-      p("M18 40 L6 27 L38 20 L50 36Z","#d9b078")+p("M92 40 L105 28 L74 20 L62 36Z","#cfa368")+p("M18 40 L34 33 H78 L92 40 L78 48 H32Z","#1f140a")+p("M34 33 H78 L76 40 H36Z","#5e4224","stroke='none'")
-      +p("M18 40 H92 L90 78 H20Z","#c1935a")+p("M18 40 H92 L91.7 45 H18.3Z","#000","stroke='none' opacity='.18'")
-      +p("M49 40 H61 V51 L58.5 48 L56 53 L53 49 L49 52Z","#f4efd9","stroke='#a89a6c' stroke-width='.9'")+p("M43 21.5 L51 34 L47 30 L45 35 L38 22.5Z","#f4efd9","stroke='#a89a6c' stroke-width='.9'")
-      +t(55,64,7,"#7a2119","LACRADO")+"<rect x='36' y='57' width='38' height='10' fill='none' stroke='#7a2119' stroke-width='1'/>"
-      +"<g transform='translate(82 72) rotate(-10)'><rect width='22' height='8' rx='2.5' fill='#f2f5f7' stroke='#6e7981'/><circle cx='5' cy='4' r='2' fill='#d8453a'/><path d='M9 3H19M9 5.5H16' stroke='#6e7981' stroke-width='1'/></g>"]
+      p("M12 33 L2 20 L36 12 L46 28Z","#d9b078")+p("M98 33 L108 20 L74 12 L64 28Z","#cfa368")
+      +p("M12 33 L30 25 H80 L98 33 L88 47 H22Z","#3a2712")+p("M30 25 H80 L76 39 H34Z","#6b4c2a","stroke='none'")+p("M34 39 H76 L88 47 H22Z","#8d6a44","stroke='none'")
+      +p("M12 33 L22 47 H88 L98 33 L95 79 H15Z","#c1935a")+p("M22 47 H88 L89.500 45 H20.500Z","#e9c794","stroke='none'")
+      +"<g transform='translate(55 63)' fill='none' stroke='#5a3a17' stroke-width='1.800'><circle r='8'/><path d='M0 -4.500V0L3.500 2M-4 -7L-3 -13H3L4 -7M-4 7L-3 13H3L4 7'/></g>"+t(28,73,6,"#5a3a17","1 UN.")+t(80,73,6,"#5a3a17","RELÓGIO")
+      +SELO(27,55,-5,0)+SELO(82,17,14,1)]
   ]};
   function pc(w,h,px,c){return [px,"<svg viewBox='0 0 "+w+" "+h+"' aria-hidden='true'>"+c+"</svg>"]}
   function pilha(){return "<rect x='36' y='4.5' width='4' height='5' rx='1' fill='#d5dbe0' stroke='#1b2630' stroke-width='.8'/><rect x='1' y='1.5' width='35' height='11' rx='1.6' fill='#23282d' stroke='#0e1216'/><rect x='25' y='1.5' width='11' height='11' rx='1.6' fill='#d98a35'/><rect x='3' y='3.4' width='31' height='1.8' fill='#fff' opacity='.5'/>"}
