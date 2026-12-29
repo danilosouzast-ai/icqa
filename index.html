@@ -2038,8 +2038,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <p>Itens que aparecem na operação.</p>
     <div class='gear'>
       <figure class="largo">
-        <div class="estante" id="binRack" role="img" aria-label="Prateleira com cinco níveis de bins, um deles de gavetas de papelão. Cada bin tem uma etiqueta colorida com Data Matrix e endereço"></div>
-        <figcaption><strong>Bin</strong>Cada nicho da prateleira onde os produtos ficam guardados. Cada um tem uma etiqueta com Data Matrix e o endereço completo. A cor da etiqueta mostra o nível: A verde, C amarelo, J marrom, K cinza e M azul. Alguns níveis têm gavetas de papelão, como o C.</figcaption>
+        <div class="estante" id="binRack" role="img" aria-label="Prateleira com cinco níveis de bins, um deles de gavetas de papelão. Cada bin tem uma etiqueta colorida com QR Code e endereço"></div>
+        <figcaption><strong>Bin</strong>Cada nicho da prateleira onde os produtos ficam guardados. Cada um tem uma etiqueta com QR Code e o endereço completo. A cor da etiqueta mostra o nível: A verde, C amarelo, J marrom, K cinza e M azul. Alguns níveis têm gavetas de papelão, como o C.</figcaption>
       </figure>
       <figure>
         <img loading="lazy" decoding="async" src='midia/coletor-603c4198.svg' alt='Ilustração do coletor de dados handheld Zebra MC3300 com cabo de pistola, gatilho, tela e teclado' style='display:block;width:100%;max-width:300px;height:auto;margin:0 auto;background:#f4f5f7;border-radius:10px'>
@@ -2394,7 +2394,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       </div>
     </div>
     
-    <p class="note">Jogo de treinamento. As quantidades são sorteadas e não representam o sistema real. A meta da SBC é 100 BPH, cerca de 36 segundos por bin. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 1,6 vez mais rápido: para bater a meta, são cerca de 22 segundos por bin, já com o caminho até o próximo. Bin com andon ou com erro não entra no rate, mas o tempo dele conta.</p>
+    <p class="note">Jogo de treinamento. As quantidades são sorteadas e não representam o sistema real. A meta da SBC é 100 BPH, cerca de 36 segundos por bin. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 1,7 vez mais rápido: para bater a meta, são cerca de 21 segundos por bin, já com o caminho até o próximo. Bin com erro também entra no rate, mas baixa a qualidade. Bin com andon não entra, e o tempo dele conta.</p>
     <div class="sbcvideo"><h3>Vídeo: como contar um pallet</h3><video controls preload="none" playsinline poster="midia/capa-pallets-b83f1033.jpg" aria-label="Vídeo animado da contagem de pallets na SBC e na CC, com narração e música de fundo, e legendas"><source src="midia/video-pallets-67ff8da7.mp4" type="video/mp4"></video><p class="vidnote">O mesmo vídeo serve para a SBC e a CC. Tem narração, música de fundo e legendas na tela. Dura cerca de 2min15.</p></div>
     <div class="pjogo" id="bPal"><div class="pjv" id="bPalV"></div><div><h3>Contagem de pallet SBC</h3><p>Um jogo rápido, com 4 pallets. Um passo a passo mostra como fazer a conta: base, altura, caixas soltas e kit ou unidade.</p><button type="button" id="bPalGo">Começar os pallets</button></div></div>
   </div>
@@ -2506,7 +2506,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       </div>
     </div>
     <p class="kprio"><b>Prioridade dos códigos (de cima para baixo):</b> LPN, X00, B00, EAN, ISBN, UPC.</p>
-    <p class="note">Jogo de treinamento. Os produtos e os códigos são sorteados e não representam o sistema real. A meta da CC é 30 BPH, cerca de 2 minutos por bin. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 3,1 vezes mais rápido: para bater a meta, são cerca de 39 segundos por bin, já com o caminho até o próximo. Bin com andon ou com erro não entra no rate, mas o tempo dele conta.</p>
+    <p class="note">Jogo de treinamento. Os produtos e os códigos são sorteados e não representam o sistema real. A meta da CC é 30 BPH, cerca de 2 minutos por bin. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 3,3 vezes mais rápido: para bater a meta, são cerca de 36 segundos por bin, já com o caminho até o próximo. Bin com erro também entra no rate, mas baixa a qualidade. Bin com andon não entra, e o tempo dele conta.</p>
     <div class="sbcvideo"><h3>Vídeo: como contar um pallet</h3><video controls preload="none" playsinline poster="midia/capa-pallets-b83f1033.jpg" aria-label="Vídeo animado da contagem de pallets na SBC e na CC, com narração e música de fundo, e legendas"><source src="midia/video-pallets-67ff8da7.mp4" type="video/mp4"></video><p class="vidnote">O mesmo vídeo serve para a SBC e a CC. Tem narração, música de fundo e legendas na tela. Dura cerca de 2min15.</p></div>
     <div class="pjogo" id="kPal"><div class="pjv" id="kPalV"></div><div><h3>Contagem de pallet CC</h3><p>Um jogo rápido, com 4 pallets. Um passo a passo mostra como fazer a conta: base, altura, caixas soltas e kit ou unidade.</p><button type="button" id="kPalGo">Começar os pallets</button></div></div>
   </div>
@@ -2591,7 +2591,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       </div>
     </div>
     
-    <p class="note">Jogo de treinamento. As quantidades são sorteadas e não representam o sistema real. A meta da SRC é 100 BPH, cerca de 36 segundos por bin, e 99,7% de qualidade. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 1,5 vez mais rápido: para bater a meta, são cerca de 24 segundos por bin, já com o caminho até o próximo. Bin com andon ou com erro não entra no rate, mas o tempo dele conta.</p>
+    <p class="note">Jogo de treinamento. As quantidades são sorteadas e não representam o sistema real. A meta da SRC é 100 BPH, cerca de 36 segundos por bin, e 99,7% de qualidade. Como os bins do jogo são menores que os de verdade, aqui o relógio do rate corre 1,6 vez mais rápido: para bater a meta, são cerca de 22 segundos por bin, já com o caminho até o próximo. Bin com erro também entra no rate, mas baixa a qualidade. Bin com andon não entra, e o tempo dele conta.</p>
   </div>
     <h3 style="margin-top:2rem">Revisão</h3>
     <p>Responda para conferir o que você aprendeu. Você vê o resultado de cada pergunta na hora e pode refazer quando quiser.</p>
@@ -2808,20 +2808,20 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   var ROUNDS=[
     {title:'Primeiro bin',goal:'Bipe o bin certo, conte os itens olhando o bin com calma e digite a quantidade no teclado do coletor. Aperte ENT. Se bater com o sistema, o bin termina; se pedir recontagem, digite o mesmo número de novo.',n:[4,6],t:120,sit:null,type:'count'},
     {title:'Recontagem solicitada',goal:'Conte e digite a quantidade. O sistema pede recontagem: retire todos os itens, devolva contando, digite a nova contagem e aperte ENT.',n:[4,7],t:130,sit:null,type:'recount'},
-    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O Data Matrix pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[4,6],t:130,sit:'*pre',drawer:true,type:'recount'},
+    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O QR Code pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[4,6],t:130,sit:'*pre',drawer:true,type:'recount'},
     {title:'Item danificado ou suspeita de roubo',goal:'Depois de bipar o bin, olhe com atenção o que há dentro dele. Se algo estiver errado, abra o andon certo no menu (?).',n:[4,6],t:130,sit:'*dmg',type:'count'},
     {title:'Kit desfeito ou inseguro de contar',goal:'Observe o bin: um kit pode estar aberto, com as peças soltas, ou o bin pode ser inseguro para contar (líquido, vidro, objeto cortante). Abra o andon certo no menu (?). Bin escuro: segure o botão amarelo e arraste o dedo para apontar a lanterna.',n:[4,6],t:130,sit:'*kit',dark:true,type:'count'},
-    {title:'Missão final',goal:'Trinta bins seguidos. A maioria é uma contagem tranquila, alguns estão vazios (digite 0 e ENT), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[2,4],t:110,sit:null,type:'count',part:1},
-    {title:'Missão final',n:[2,4],t:110,sit:null,drawer:true,type:'count',part:2},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:3},
-    {title:'Missão final',n:[2,4],t:110,sit:null,dark:true,type:'count',part:4},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:5},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:6},
+    {title:'Missão final',goal:'Trinta bins seguidos. A maioria é uma contagem tranquila, alguns estão vazios (digite 0 e ENT), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[3,5],t:110,sit:null,type:'count',part:1},
+    {title:'Missão final',n:[3,5],t:110,sit:null,drawer:true,type:'count',part:2},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:3},
+    {title:'Missão final',n:[3,5],t:110,sit:null,dark:true,type:'count',part:4},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:5},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:6},
     {title:'Missão final',n:[0,0],t:110,sit:null,type:'count',vz:1,part:7},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:8},
-    {title:'Missão final',n:[2,4],t:110,sit:null,dark:true,type:'count',part:9},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:10},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:11},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:8},
+    {title:'Missão final',n:[3,5],t:110,sit:null,dark:true,type:'count',part:9},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:10},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:11},
     {title:'Missão final',n:[4,6],t:130,sit:null,type:'recount',part:12},
     {title:'Missão final',n:[4,6],t:130,sit:null,dark:true,type:'recount',part:13},
     {title:'Missão final',n:[4,6],t:130,sit:null,drawer:true,type:'recount',part:14},
@@ -2831,12 +2831,12 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     {title:'Missão final',n:[5,7],t:110,sit:'damaged',dark:true,type:'count',part:18},
     {title:'Missão final',n:[5,7],t:110,sit:'theft',type:'count',part:19},
     {title:'Missão final',n:[5,7],t:110,sit:'kit',drawer:true,type:'count',part:20},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:21},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:22},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:23},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',dark:true,part:24},
-    {title:'Missão final',n:[2,4],t:110,sit:null,type:'count',part:25},
-    {title:'Missão final',n:[2,4],t:110,sit:null,drawer:true,type:'count',part:26},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:21},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:22},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:23},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',dark:true,part:24},
+    {title:'Missão final',n:[3,5],t:110,sit:null,type:'count',part:25},
+    {title:'Missão final',n:[3,5],t:110,sit:null,drawer:true,type:'count',part:26},
     {title:'Missão final',n:[0,0],t:110,sit:null,type:'count',vz:1,part:27},
     {title:'Missão final',n:[4,6],t:130,sit:null,type:'recount',part:28},
     {title:'Missão final',n:[5,7],t:110,sit:'unsafe',type:'count',part:29},
@@ -2862,11 +2862,10 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   function note(t,cls){feed.textContent=t;feed.className='gfeed'+(cls?' '+cls:'')}
   function flash(c){if(c==='bad')errBeep();scr.classList.remove('ok','bad');scr.classList.add(c);niche.classList.add(c);setTimeout(function(){scr.classList.remove('ok','bad');niche.classList.remove('ok','bad')},650)}
   function fmt(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
-  /* rate = bins contados por hora. Bin com andon ou com erro não soma, mas o tempo dele vale; o caminho entre os bins também */
-  var META=100,RITMO=1.6,ANDAR=2.4;
+  /* rate = bins contados por hora. Bin com erro também soma (o erro só baixa a qualidade). Bin com andon não soma, mas o tempo dele vale; o caminho entre os bins também */
+  var META=100,RITMO=1.7,ANDAR=2.4;
   function rate(){return S.ok&&S.secs?S.ok/(S.secs*RITMO/3600):0}
-  /* o BPH do topo soma também os bins com erro, para não denunciar: o valor certo sai no resultado final */
-  function shown(){var h=(S.log||[]).filter(function(x){return x.notes.length&&!x.lost}).length;return S.secs?(S.ok+h)/(S.secs*RITMO/3600):0}
+  function shown(){return rate()}
   function stats(){
     var bph=shown(),q=S.done?(S.done-S.err.count)/S.done*100:100;
     $('bBph').textContent=S.done?fmt(bph):'—';$('bBph').className=S.done&&bph<100?'low':'';
@@ -3348,8 +3347,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   function finishBin(){
     icqaCalcFecha();var b=S.bin;b.phase='done';b.hand=null;clearTimers();ui();
     (S.log=S.log||[]).push({n:b.k+1,conta:b.pal?icqaPalletConta(b.pal):'',addr:b.addr,sit:b.sit,notes:(b.notes||[]).slice(),av:b.aviso||'',drawer:b.drawer,dark:b.dark,lost:!!(b.sitDone||b.andon)});
-    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+ANDAR;if(good&&!lost)S.ok++;stats();
-    var lg=S.log[S.log.length-1];lg.tb=(tb+ANDAR)*RITMO;lg.rt=!good?'com erro, não entra no rate':lost?'andon, não entra no rate':'contado no rate';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
+    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+ANDAR;if(!lost)S.ok++;stats();
+    var lg=S.log[S.log.length-1];lg.tb=(tb+ANDAR)*RITMO;lg.rt=lost?'andon, não entra no rate':good?'contado no rate':'contado no rate, com erro na qualidade';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
     if(b.pal)lg.tb=tb;
     var k=b.k;
     setTimeout(function(){
@@ -3377,16 +3376,16 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     $('bTimeI').style.width='100%';$('bTime').className='gtime';
     cn.innerHTML=out?'<span class="qcol"><b>Sair da operação</b>'+icqaDm('OUT')+'<span>Logout</span></span>':'<span class="qcol"><b>Bipe a primeira posição</b><span class="dmv">'+icqaDm('OUT')+'</span></span>';cn.hidden=false;
     $('bScan').disabled=false;$('bHCap').textContent='';if(!out)$('bBinNo').textContent=(k+1)+'/'+ROUNDS.length;
-    if(out)icqaLogout($('bAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix de logout selecionado. Aperte o botão amarelo para bipar.')});
-    else icqaBoard($('bAisle'),0,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
-    say(out?'Vá até a área de coletores, toque no Data Matrix de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no Data Matrix ao lado dela e aperte o botão amarelo.');
-    note(out?'O Data Matrix de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado da sua foto.');
+    if(out)icqaLogout($('bAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code de logout selecionado. Aperte o botão amarelo para bipar.')});
+    else icqaBoard($('bAisle'),0,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
+    say(out?'Vá até a área de coletores, toque no QR Code de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no QR Code ao lado dela e aperte o botão amarelo.');
+    note(out?'O QR Code de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado da sua foto.');
     if(!out){var bd=S.board,tela=cn.innerHTML,ms=$('bMsg').textContent;bd.lg=icqaLogin('b',0,say,flash,function(){bd.lg=null;cn.innerHTML=tela;$('bLabel').textContent='Início do serviço: quadro de alocação';say(ms)})}
   }
   function boardScan(){
     var q=S.board;if(q.busy)return;if(q.lg){q.lg.y();return}
-    if(!q.sel){say(q.out?'Toque no Data Matrix de logout e aperte o botão amarelo.':'Toque no Data Matrix do seu MOD no quadro e aperte o botão amarelo.');return}
-    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o Data Matrix do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('bAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
+    if(!q.sel){say(q.out?'Toque no QR Code de logout e aperte o botão amarelo.':'Toque no QR Code do seu MOD no quadro e aperte o botão amarelo.');return}
+    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o QR Code do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('bAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
     flash('ok');q.busy=true;
     if(q.out){$('bAisle').classList.add('lgok');say('Logout feito. Coletor devolvido na prateleira.');setTimeout(function(){if(S&&S.board===q&&!S.over){S.board=null;end()}},1500);return}
     S.board=null;startBin(q.k);
@@ -3408,7 +3407,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     if(e.time)tips.push('Tempo esgotado: a meta da SBC é 100 BPH.');
-    tips.push('Meta da SBC: 100 BPH e 99,5% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com andon ou refeito por erro não soma, mas o tempo dele conta.');
+    tips.push('Meta da SBC: 100 BPH e 99,5% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
     if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.5?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
@@ -3462,7 +3461,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   $('bPalGo').addEventListener('click',function(){MP=true;start();if($('bGame').classList.contains('gwin'))$('bGame').querySelector('.gfsb').click()});
   function intro(){
     MP=false;ROUNDS=BINS;$('bGame').classList.remove('gmp');$('bBinNo').textContent='1/'+BINS.length;$('bBinNo').parentNode.firstChild.nodeValue='Bin';
-    $('bCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>6 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma só os bins contados: com <b>andon</b> ou com erro o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>1102</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado dela. Toque nesse <b>Data Matrix</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>Data Matrix de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar.</li><li>Na SBC você <b>não bipa os itens</b>: só conta. Conte os itens do bin (toque para marcar os que já contou) e digite a quantidade no <b>teclado numérico do coletor</b>. Aperte <b>ENT</b>. <b>Bin vazio</b>: digite <b>0</b> e aperte <b>ENT</b>.</li><li>Depois de bipar o bin, você pode <b>arrastar os itens para o carrinho</b> a qualquer momento. Assim aparece o item que estava <b>escondido atrás</b> dos outros. Devolva tudo ao bin antes de apertar <b>ENT</b>.</li><li>Quando o sistema pede <b>recontagem</b>, arraste os itens ou toque em <b>Tirar tudo para o carrinho</b> (nas gavetas, <b>Virar a gaveta</b>), devolva tudo com <b>Devolver tudo ao bin</b> (o mesmo botão), conte e digite a quantidade. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>.</li><li>No <b>?</b>, no alto do coletor, ficam os <b>andons</b>. Antes de bipar o bin: código de barras ilegível e bin que não existe. Depois de bipar: item danificado, suspeita de roubo, kit desfeito, inseguro de contar e bin sem divisória. No item danificado, na suspeita de roubo e no kit desfeito, arraste a <b>bolinha</b> (adesivo andon) até o produto com o problema, ou toque nela e depois no produto. No inseguro de contar, não toque no bin.</li><li>Para finalizar o bin: digite a quantidade e aperte <b>ENT</b>. Se o número bater com o sistema, o bin termina. Se pedir recontagem, retire tudo, devolva contando e digite a nova contagem: ela encerra o bin, mas se não bater com o sistema conta como erro. Terminou as 6 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o Data Matrix de logout, na área de coletores.</li></ol><p><button type="button" id="bGo">Começar</button></p>';
+    $('bCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>6 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma todos os bins contados, mesmo os que têm erro: o erro só baixa a <b>qualidade</b>. Com <b>andon</b>, o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>1102</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado dela. Toque nesse <b>QR Code</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>QR Code de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar.</li><li>Na SBC você <b>não bipa os itens</b>: só conta. Conte os itens do bin (toque para marcar os que já contou) e digite a quantidade no <b>teclado numérico do coletor</b>. Aperte <b>ENT</b>. <b>Bin vazio</b>: digite <b>0</b> e aperte <b>ENT</b>.</li><li>Depois de bipar o bin, você pode <b>arrastar os itens para o carrinho</b> a qualquer momento. Assim aparece o item que estava <b>escondido atrás</b> dos outros. Devolva tudo ao bin antes de apertar <b>ENT</b>.</li><li>Quando o sistema pede <b>recontagem</b>, arraste os itens ou toque em <b>Tirar tudo para o carrinho</b> (nas gavetas, <b>Virar a gaveta</b>), devolva tudo com <b>Devolver tudo ao bin</b> (o mesmo botão), conte e digite a quantidade. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>.</li><li>No <b>?</b>, no alto do coletor, ficam os <b>andons</b>. Antes de bipar o bin: código de barras ilegível e bin que não existe. Depois de bipar: item danificado, suspeita de roubo, kit desfeito, inseguro de contar e bin sem divisória. No item danificado, na suspeita de roubo e no kit desfeito, arraste a <b>bolinha</b> (adesivo andon) até o produto com o problema, ou toque nela e depois no produto. No inseguro de contar, não toque no bin.</li><li>Para finalizar o bin: digite a quantidade e aperte <b>ENT</b>. Se o número bater com o sistema, o bin termina. Se pedir recontagem, retire tudo, devolva contando e digite a nova contagem: ela encerra o bin, mas se não bater com o sistema conta como erro. Terminou as 6 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o QR Code de logout, na área de coletores.</li></ol><p><button type="button" id="bGo">Começar</button></p>';
     $('bOver').hidden=false;
     $('bGo').addEventListener('click',start);
   }
@@ -3865,19 +3864,19 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     {title:'Primeiro bin',goal:'Bipe o bin certo na prateleira, pegue os itens, bipe o código de cada um, devolva tudo ao bin e finalize.',n:[2,3],t:150,pd:0,ps:0,sit:null},
     {title:'Dois códigos no mesmo produto',goal:'Olhe os 6 lados do produto. Com dois códigos de níveis diferentes, toque no de maior prioridade e bipe. Com dois do mesmo nível, abra o andon Múltiplos códigos no menu (?).',n:[3,4],t:150,pd:.5,ps:.35,sit:null},
     {title:'Etiqueta do produto ilegível',goal:'Um dos produtos está com a etiqueta borrada ou apagada, e o coletor não consegue ler. Com esse produto na mão, abra o andon certo no menu (?) e siga para o próximo bin.',n:[2,3],t:150,pd:0,ps:0,sit:null,il:1},
-    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O Data Matrix pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[3,4],t:150,pd:.1,ps:.1,sit:'*pre',drawer:true},
+    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O QR Code pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[3,4],t:150,pd:.1,ps:.1,sit:'*pre',drawer:true},
     {title:'Item danificado ou suspeita de roubo',goal:'Depois de bipar o bin, olhe com atenção o que há dentro dele. Se algo estiver errado, abra o andon certo no menu (?).',n:[3,4],t:150,pd:.15,ps:.1,sit:'*dmg'},
     {title:'Kit desfeito ou inseguro de contar',goal:'Observe o bin: um kit pode estar aberto, com as peças soltas, ou o bin pode ser inseguro para contar (líquido, vidro, objeto cortante). Abra o andon certo no menu (?). Bin escuro: segure o botão amarelo e arraste o dedo para apontar a lanterna.',n:[3,4],t:150,pd:.15,ps:.1,sit:'*kit',dark:true},
     {title:'Missão final',goal:'Trinta bins seguidos. A maioria é uma contagem tranquila, com poucos itens, alguns estão vazios (laranja, D e botão amarelo), alguns têm mais itens e dois códigos e outros têm problema: etiqueta ilegível, do bin ou do produto, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[1,1],t:150,pd:0.15,ps:0,sit:null,part:1},
     {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,drawer:true,part:2},
     {title:'Missão final',n:[2,2],t:150,pd:0.15,ps:0,sit:null,part:3},
-    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,dark:true,part:4},
-    {title:'Missão final',n:[1,1],t:150,pd:0.15,ps:0,sit:null,part:5},
+    {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,dark:true,part:4},
+    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:5},
     {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,part:6},
     {title:'Missão final',n:[0,0],t:150,pd:0.15,ps:0,sit:null,vz:1,part:7},
-    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:8},
+    {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,part:8},
     {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,dark:true,part:9},
-    {title:'Missão final',n:[1,1],t:150,pd:0.15,ps:0,sit:null,part:10},
+    {title:'Missão final',n:[2,2],t:150,pd:0.15,ps:0,sit:null,part:10},
     {title:'Missão final',n:[0,0],t:150,pd:0.15,ps:0,sit:null,vz:1,part:11},
     {title:'Missão final',n:[4,5],t:150,pd:0.5,ps:0.3,sit:null,part:12},
     {title:'Missão final',n:[4,5],t:150,pd:0.5,ps:0,sit:null,dark:true,part:13},
@@ -3888,16 +3887,16 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     {title:'Missão final',n:[3,4],t:150,pd:0.15,ps:0,sit:'damaged',dark:true,part:18},
     {title:'Missão final',n:[3,4],t:150,pd:0.15,ps:0,sit:'theft',part:19},
     {title:'Missão final',n:[3,4],t:150,pd:0.15,ps:0,sit:'kit',drawer:true,part:20},
-    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:21},
+    {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,part:21},
     {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:22},
-    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:23},
+    {title:'Missão final',n:[2,3],t:150,pd:0.15,ps:0,sit:null,part:23},
     {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,dark:true,part:24},
     {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:25},
     {title:'Missão final',n:[2,2],t:150,pd:0.15,ps:0,sit:null,drawer:true,part:26},
     {title:'Missão final',n:[0,0],t:150,pd:0.15,ps:0,sit:null,vz:1,part:27},
     {title:'Missão final',n:[4,5],t:150,pd:0.5,ps:0.3,sit:null,part:28},
     {title:'Missão final',n:[3,4],t:150,pd:0.15,ps:0,sit:'unsafe',part:29},
-    {title:'Missão final',n:[1,2],t:150,pd:0.15,ps:0,sit:null,part:30}
+    {title:'Missão final',n:[2,2],t:150,pd:0.15,ps:0,sit:null,part:30}
   ];
   (function(){var m=0;ROUNDS.forEach(function(r,i){if(r.part===undefined||r.part===1)m++;r.m=m;if(r.part)r.parts=ROUNDS.filter(function(x){return x.part}).length;if(!r.goal){var f=ROUNDS[i-r.part+1];r.goal=f.goal}})})();
   /* jogo dos pallets: usa o mesmo coletor, com outra lista de missões */
@@ -3919,11 +3918,10 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   function note(t,cls){feed.textContent=t;feed.className='gfeed'+(cls?' '+cls:'')}
   function flash(c){if(c==='bad')errBeep();scr.classList.remove('ok','bad');scr.classList.add(c);niche.classList.add(c);setTimeout(function(){scr.classList.remove('ok','bad');niche.classList.remove('ok','bad')},650)}
   function fmt(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
-  /* rate = bins contados por hora. Bin com andon ou com erro não soma, mas o tempo dele vale; o caminho entre os bins também */
-  var META=30,RITMO=3.1,ANDAR=2.4;
+  /* rate = bins contados por hora. Bin com erro também soma (o erro só baixa a qualidade). Bin com andon não soma, mas o tempo dele vale; o caminho entre os bins também */
+  var META=30,RITMO=3.3,ANDAR=2.4;
   function rate(){return S.ok&&S.secs?S.ok/(S.secs*RITMO/3600):0}
-  /* o BPH do topo soma também os bins com erro, para não denunciar: o valor certo sai no resultado final */
-  function shown(){var h=(S.log||[]).filter(function(x){return x.notes.length&&!x.lost}).length;return S.secs?(S.ok+h)/(S.secs*RITMO/3600):0}
+  function shown(){return rate()}
   function stats(){
     var bph=shown(),q=S.done?(S.done-S.err.count)/S.done*100:100;
     $('kBph').textContent=S.done?fmt(bph):'—';$('kBph').className=S.done&&bph<30?'low':'';
@@ -4027,8 +4025,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     var fin=(p==='final'||p==='return');
     o.classList.toggle('hint',fin&&!ZA.o);
     d.classList.toggle('hint',fin&&ZA.o&&!ZA.d);
-    t.classList.toggle('hint',fin&&ZA.d);
-    if(!fin&&(!ZA.o||ZA.d||!p||p==='scan'||p==='done'))zreset();
+    t.classList.toggle('hint',ZA.d);
+    if(!fin&&(!ZA.o||!p||p==='scan'||p==='done'))zreset();
   }
   function zpress(el){el.classList.add('press');setTimeout(function(){el.classList.remove('press')},120)}
   (function(){
@@ -4045,12 +4043,12 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       if(k.id==='kKeyO'){
         ZA.o=true;ZA.d=false;k.classList.add('on');$('kLamp').classList.add('on');$('kKeyD').classList.remove('on');
         clearTimeout(ZA.t);ZA.t=setTimeout(function(){zreset();zhints(S&&S.bin?S.bin.phase:'')},7000);
-        say(p==='scan'||p==='done'?'Bipe o bin primeiro.':'Luz laranja acesa: modo das letras. '+(p==='final'||p==='return'?'D finaliza o bin, ':'')+'U apaga a última unidade, R reinicia a contagem'+(b.pal?', Q muda o modo.':'.'));zhints(p);return;
+        say(p==='scan'||p==='done'?'Bipe o bin primeiro.':'Luz laranja acesa: modo das letras. '+(p==='final'||p==='return'||!b.pal?'D finaliza o bin, ':'')+'U apaga a última unidade, R reinicia a contagem'+(b.pal?', Q muda o modo.':'.'));zhints(p);return;
       }
       if(k.id==='kKeyD'){
         if(ZA.o&&b.pal&&p==='pick'&&b.reg.length)p=b.phase='final';
         if(ZA.o&&b.pal&&p!=='final'){say('Registre a quantidade antes de finalizar.');return}
-        if(ZA.o&&p!=='final'&&p!=='return'){say('Ainda há itens para bipar antes de finalizar.');return}
+        if(ZA.o&&(p==='scan'||p==='done')){say('Bipe o bin primeiro.');return}
         if(ZA.o){ZA.d=true;$('kKeyD').classList.add('on');finScreen();say('Laranja + D. Agora bipe o bin com o botão amarelo.');zhints(p)}
         return;
       }
@@ -4270,7 +4268,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function remaining(){return S.bin.items.filter(function(x){return !x.done&&(x.loc==='bin'||x.loc==='tray')})}
   function pickItem(it){
-    var b=S.bin;if(b.phase!=='pick')return;
+    var b=S.bin;if(b.phase!=='pick')return;if(ZA.d)zreset();
     b.hand=it;b.phase='hand';it.el.classList.add('hand');
     say('Gire o produto com o dedo ou o mouse. Toque no código que vai bipar e aperte o botão amarelo.');note('');ui();
   }
@@ -4303,7 +4301,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   /* pallet: laranja + Q troca o modo do coletor, de unidade única para várias unidades */
   function soma(b){return b.reg.reduce(function(a,x){return a+x},0)}
   function palCnt(){var b=S.bin,e=$('kCnt');e.innerHTML='<span class="kdesc2">Modo: '+(b.multi?'várias unidades':'unidade única')+'</span><span>Quantidade registrada</span><b>'+soma(b)+'</b>';b.cntHTML=e.innerHTML;e.hidden=false}
-  function palQty(){var b=S.bin,e=$('kCnt');e.innerHTML='<span class="kdesc2">Modo: várias unidades</span><span class="palq">'+(b.q||'_')+'</span><span class="palqt">Digite a quantidade e aperte ENT</span>';b.cntHTML=e.innerHTML;e.hidden=false}
+  function palQty(){var b=S.bin,e=$('kCnt');e.innerHTML='<span class="kdesc2">Modo: várias unidades</span><output class="palq" aria-label="Quantidade">'+b.q+'</output><span class="palqt">Digite a quantidade e aperte ENT</span>';b.cntHTML=e.innerHTML;e.hidden=false}
   function modoQ(){
     var b=S.bin,p=b.phase;zreset();
     if(p==='scan'||p==='done'){say('Bipe o endereço primeiro.');return}
@@ -4505,8 +4503,13 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function finish(){
     var b=S.bin,p=b.phase;
-    if(p==='return')p='final';
+    /* como no coletor de verdade: finaliza mesmo com item sem bipar, e isso é erro de contagem */
+    if(p==='return'||(p==='pick'||p==='hand')&&!b.pal)p='final';
     if(p!=='final')return;
+    if(b.hand){b.hand.el.classList.remove('hand');b.hand=null}
+    var fl=b.items.filter(function(x){return !x.done}),ns=(b.scanned||[]).length;
+    if(!b.pal&&b.sit!=='nodiv'&&fl.length)markErr('qty','finalizou com '+fl.length+(fl.length>1?' itens':' item')+' sem bipar: registrou '+ns+', a quantidade certa era '+b.n);
+    if(fl.some(function(x){return x.d.kind==='ileg'})){S.err.andon++;avisa('não abriu o andon de '+SITN.etiq+', então o problema não foi reportado para o sistema')}
     if(b.sit==='nodiv'&&!b.sitDone&&(b.scanned||[]).length!==b.n)markErr('qty','registrou '+(b.scanned||[]).length+', a quantidade certa era '+b.n);
     if(b.pal&&soma(b)!==b.n)markErr('qty','registrou '+soma(b)+', a quantidade certa era '+b.n+' ('+icqaPalletConta(b.pal)+')');
     if(b.sit&&!b.sitDone){S.err.andon++;avisa(b.sit==='nodiv'?'contou o bin sem divisória em vez de abrir o andon. Não dá para saber qual produto é de qual, e o problema não foi reportado para o sistema':'não abriu o andon de '+SITN[b.sit]+', então o problema não foi reportado para o sistema')}
@@ -4520,8 +4523,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     if(p6)avisa('não olhou os 6 lados '+(p6>1?'de '+p6+' produtos':'do produto'));
     if(p2)avisa('não olhou a frente e o verso '+(p2>1?'de '+p2+' produtos':'do produto'));
     (S.log=S.log||[]).push({n:b.k+1,conta:b.pal?icqaPalletConta(b.pal):'',addr:b.addr,sit:b.pal?b.sit:probl(b),pouco:po,notes:(b.notes||[]).slice(),av:b.aviso||'',drawer:b.drawer,dark:b.dark,lost:!!(b.sitDone||b.andon)});
-    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+ANDAR;if(good&&!lost)S.ok++;stats();
-    var lg=S.log[S.log.length-1];lg.tb=(tb+ANDAR)*RITMO;lg.rt=!good?'com erro, não entra no rate':lost?'andon, não entra no rate':'contado no rate';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
+    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+ANDAR;if(!lost)S.ok++;stats();
+    var lg=S.log[S.log.length-1];lg.tb=(tb+ANDAR)*RITMO;lg.rt=lost?'andon, não entra no rate':good?'contado no rate':'contado no rate, com erro na qualidade';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
     if(b.pal)lg.tb=tb;
     var k=b.k;
     setTimeout(function(){
@@ -4549,16 +4552,16 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     $('kTimeI').style.width='100%';$('kTime').className='gtime';
     cn.innerHTML=out?'<span class="qcol"><b>Sair da operação</b>'+icqaDm('OUT')+'<span>Logout</span></span>':'<span class="qcol"><b>Bipe a primeira posição</b><span class="dmv">'+icqaDm('OUT')+'</span></span>';cn.hidden=false;
     $('kScan').disabled=false;$('kHCap').textContent='';if(!out)$('kBinNo').textContent=(k+1)+'/'+ROUNDS.length;
-    if(out)icqaLogout($('kAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix de logout selecionado. Aperte o botão amarelo para bipar.')});
-    else icqaBoard($('kAisle'),1,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
-    say(out?'Vá até a área de coletores, toque no Data Matrix de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no Data Matrix ao lado dela e aperte o botão amarelo.');
-    note(out?'O Data Matrix de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado da sua foto.');
+    if(out)icqaLogout($('kAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code de logout selecionado. Aperte o botão amarelo para bipar.')});
+    else icqaBoard($('kAisle'),1,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
+    say(out?'Vá até a área de coletores, toque no QR Code de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no QR Code ao lado dela e aperte o botão amarelo.');
+    note(out?'O QR Code de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado da sua foto.');
     if(!out){var bd=S.board,tela=cn.innerHTML,ms=$('kMsg').textContent;bd.lg=icqaLogin('k',1,say,flash,function(){bd.lg=null;cn.innerHTML=tela;$('kLabel').textContent='Início do serviço: quadro de alocação';say(ms)})}
   }
   function boardScan(){
     var q=S.board;if(q.busy)return;if(q.lg){q.lg.y();return}
-    if(!q.sel){say(q.out?'Toque no Data Matrix de logout e aperte o botão amarelo.':'Toque no Data Matrix do seu MOD no quadro e aperte o botão amarelo.');return}
-    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o Data Matrix do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('kAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
+    if(!q.sel){say(q.out?'Toque no QR Code de logout e aperte o botão amarelo.':'Toque no QR Code do seu MOD no quadro e aperte o botão amarelo.');return}
+    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o QR Code do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('kAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
     flash('ok');q.busy=true;
     if(q.out){$('kAisle').classList.add('lgok');say('Logout feito. Coletor devolvido na prateleira.');setTimeout(function(){if(S&&S.board===q&&!S.over){S.board=null;end()}},1500);return}
     S.board=null;startBin(q.k);
@@ -4576,13 +4579,14 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
     if(e.prio)tips.push('Prioridade errada: com dois códigos de níveis diferentes, siga a progressão de ASIN (LPN, X00, B00, EAN, ISBN, UPC) e olhe os 6 lados para achar todos.');
     var pc=(S.log||[]).reduce(function(a,x){return a+(x.pouco||0)},0);if(pc)tips.push('Lados do produto: em '+pc+(pc>1?' produtos':' produto')+', você não olhou os 6 lados. Antes de bipar, sempre gire e olhe os 6 lados do produto (nos mais finos, a frente e o verso): pode haver um código de maior prioridade ou dois do mesmo nível.');
+    if((S.log||[]).some(function(x){return x.notes.some(function(n){return /sem bipar/.test(n)})}))tips.push('Item sem bipar: o coletor deixa finalizar o bin mesmo assim, e a contagem sai errada. Antes de finalizar, confira se você bipou todos os itens.');
     if(e.same)tips.push('Dois códigos do mesmo nível: não escolha um. Abra o andon de múltiplos códigos escaneáveis e cole um adesivo visível no bin.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
     if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito, inseguro de contar, etiqueta do produto ilegível ou dois códigos do mesmo nível, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     if(e.time)tips.push('Tempo esgotado: a meta da CC é 30 BPH, cerca de 2 minutos por bin.');
-    tips.push('Meta da CC: 30 BPH e 99,7% de qualidade. O que baixa a qualidade: bipar o código fora da progressão de ASIN, bipar um produto com dois códigos do mesmo nível e o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com andon ou refeito por erro não soma, mas o tempo dele conta.');
+    tips.push('Meta da CC: 30 BPH e 99,7% de qualidade. O que baixa a qualidade: bipar o código fora da progressão de ASIN, bipar um produto com dois códigos do mesmo nível e o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
     if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<30?' (abaixo da meta de 30)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Prioridade errada</dt><dd>'+e.prio+'</dd><dt>Mesmo nível sem andon</dt><dd>'+e.same+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
@@ -4636,7 +4640,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   $('kPalGo').addEventListener('click',function(){MP=true;start();if($('kGame').classList.contains('gwin'))$('kGame').querySelector('.gfsb').click()});
   function intro(){
     MP=false;ROUNDS=BINS;$('kGame').classList.remove('gmp');$('kBinNo').textContent='1/'+BINS.length;$('kBinNo').parentNode.firstChild.nodeValue='Bin';
-    $('kCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>7 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma só os bins contados: com <b>andon</b> ou com erro o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>1101</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado dela. Toque nesse <b>Data Matrix</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>Data Matrix de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar. Bin errado: tela vermelha pedindo para escanear o código solicitado.</li><li><b>Conte do jeito que for melhor para aquele bin.</b> Você pode ir <b>tirando e já bipando</b>: toque em um item, bipe, e ele vai para o carrinho. Ou pode usar o <b>Tirar tudo para o carrinho</b> (nas gavetas, <b>Virar a gaveta</b>), abaixo da prateleira, e depois tocar em cada item. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>. Quando você pega o produto, <b>gire com o dedo ou o mouse</b> e <b>olhe os 6 lados do produto</b> para achar todos os códigos. Nos mais finos, como os de plástico, olhe a frente e o verso. <b>Toque no código certo do produto</b> e aperte o <b>botão amarelo</b>: a unidade já é contada. Dois códigos de níveis diferentes: vale o de maior prioridade na progressão de ASIN (LPN, X00, B00, EAN, ISBN, UPC). O <b>LPN</b>, o <b>X00</b> e o <b>B00</b> podem estar em qualquer produto. No jogo, o <b>ISBN</b> aparece só em livros, o <b>UPC</b> nos eletrônicos e o <b>EAN</b> nos produtos em geral.</li><li>Percebeu que errou? Tecla <b>laranja</b> e letra <b>U</b> apaga a última unidade. Tecla <b>laranja</b> e letra <b>R</b> reinicia a contagem e apaga tudo o que foi registrado.</li><li>Nos casos de item danificado, suspeita de roubo e kit desfeito, ao abrir o andon certo, o <b>adesivo andon</b> (a bolinha colorida) aparece embaixo do bin: arraste até o produto com o problema, ou toque nela e depois no produto. Ela avisa o PS. Em múltiplos códigos e etiqueta do produto ilegível é igual. No inseguro de contar, não toque no bin: só abra o andon. Terminou as 7 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o Data Matrix de logout, na área de coletores.</li><li>No <b>?</b>, no alto do coletor, ficam os <b>andons</b>. Antes de bipar o bin: código de barras ilegível e bin que não existe. Depois de bipar: múltiplos códigos, etiqueta do produto ilegível (borrada ou apagada), item danificado, suspeita de roubo, kit desfeito, inseguro de contar (líquido, vidro, objeto cortante) e bin sem divisória. Abra só quando a situação existir.</li><li>Devolva os itens ao bin e finalize: tecla <b>laranja</b>, tecla <b>D</b> e o <b>botão amarelo</b> do teclado. <b>Bin vazio</b>: é só abrir e fechar. Bipe o bin e finalize do mesmo jeito, sem contar nada. <b>Lanterna</b> (opcional): depois de bipar o bin, segure o botão amarelo e arraste o dedo para apontar a luz.</li></ol><p><button type="button" id="kGo">Começar</button></p>';
+    $('kCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>7 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma todos os bins contados, mesmo os que têm erro: o erro só baixa a <b>qualidade</b>. Com <b>andon</b>, o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>1101</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado dela. Toque nesse <b>QR Code</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>QR Code de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar. Bin errado: tela vermelha pedindo para escanear o código solicitado.</li><li><b>Conte do jeito que for melhor para aquele bin.</b> Você pode ir <b>tirando e já bipando</b>: toque em um item, bipe, e ele vai para o carrinho. Ou pode usar o <b>Tirar tudo para o carrinho</b> (nas gavetas, <b>Virar a gaveta</b>), abaixo da prateleira, e depois tocar em cada item. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>. Quando você pega o produto, <b>gire com o dedo ou o mouse</b> e <b>olhe os 6 lados do produto</b> para achar todos os códigos. Nos mais finos, como os de plástico, olhe a frente e o verso. <b>Toque no código certo do produto</b> e aperte o <b>botão amarelo</b>: a unidade já é contada. Dois códigos de níveis diferentes: vale o de maior prioridade na progressão de ASIN (LPN, X00, B00, EAN, ISBN, UPC). O <b>LPN</b>, o <b>X00</b> e o <b>B00</b> podem estar em qualquer produto. No jogo, o <b>ISBN</b> aparece só em livros, o <b>UPC</b> nos eletrônicos e o <b>EAN</b> nos produtos em geral.</li><li>Percebeu que errou? Tecla <b>laranja</b> e letra <b>U</b> apaga a última unidade. Tecla <b>laranja</b> e letra <b>R</b> reinicia a contagem e apaga tudo o que foi registrado.</li><li>Nos casos de item danificado, suspeita de roubo e kit desfeito, ao abrir o andon certo, o <b>adesivo andon</b> (a bolinha colorida) aparece embaixo do bin: arraste até o produto com o problema, ou toque nela e depois no produto. Ela avisa o PS. Em múltiplos códigos e etiqueta do produto ilegível é igual. No inseguro de contar, não toque no bin: só abra o andon. Terminou as 7 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o QR Code de logout, na área de coletores.</li><li>No <b>?</b>, no alto do coletor, ficam os <b>andons</b>. Antes de bipar o bin: código de barras ilegível e bin que não existe. Depois de bipar: múltiplos códigos, etiqueta do produto ilegível (borrada ou apagada), item danificado, suspeita de roubo, kit desfeito, inseguro de contar (líquido, vidro, objeto cortante) e bin sem divisória. Abra só quando a situação existir.</li><li>Devolva os itens ao bin e finalize: tecla <b>laranja</b>, tecla <b>D</b> e o <b>botão amarelo</b> do teclado. O coletor finaliza mesmo com <b>item sem bipar</b>, e isso conta como erro: confira antes. <b>Bin vazio</b>: é só abrir e fechar. Bipe o bin e finalize do mesmo jeito, sem contar nada. <b>Lanterna</b> (opcional): depois de bipar o bin, segure o botão amarelo e arraste o dedo para apontar a luz.</li></ol><p><button type="button" id="kGo">Começar</button></p>';
     $('kOver').hidden=false;
     $('kGo').addEventListener('click',start);
   }
@@ -4670,7 +4674,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       b.sel='';document.querySelectorAll('#kAisle .ac.sel,#kAisle .pac.sel').forEach(function(x){x.classList.remove('sel')});return;
     }
     document.querySelectorAll('#kAisle .ac,#kAisle .pac').forEach(function(x){if(x.getAttribute('data-ad')===b.addr)x.classList.add('ok')});
-    b.phase='pick';$('kScr').classList.add('kscan');var cn=$('kCnt');cn.innerHTML='<span class="kdesc2">Nenhum item bipado ainda</span>';cn.hidden=false;if(b.pal){b.cena=icqaPalletCena(niche,b.pal,$('kGame'),function(){if(b.phase==='pick')say('Caixa de perto. O botão amarelo bipa o código dela.')});palCnt();say('Posição certa! Conte o pallet. Laranja + Q muda para várias unidades.')}else say(b.drawer?'Bin certo! É uma gaveta: vire tudo no carrinho e bipe item por item.':b.items.length?'Bin certo! Pegue um item do bin: toque nele.':'Bin certo! Não há nenhum item para bipar. Finalize: botão laranja, tecla D e botão amarelo.');if(!b.pal&&!b.items.length)b.phase='final';showSit(b);ui();
+    b.phase='pick';$('kScr').classList.add('kscan');var cn=$('kCnt');cn.innerHTML='<span class="kdesc2">Nenhum item bipado ainda</span>';b.cntHTML=cn.innerHTML;cn.hidden=false;if(b.pal){b.cena=icqaPalletCena(niche,b.pal,$('kGame'),function(){if(b.phase==='pick')say('Caixa de perto. O botão amarelo bipa o código dela.')});palCnt();say('Posição certa! Conte o pallet. Laranja + Q muda para várias unidades.')}else say(b.drawer?'Bin certo! É uma gaveta: vire tudo no carrinho e bipe item por item.':b.items.length?'Bin certo! Pegue um item do bin: toque nele.':'Bin certo! Não há nenhum item para bipar. Finalize: botão laranja, tecla D e botão amarelo.');if(!b.pal&&!b.items.length)b.phase='final';showSit(b);ui();
   });
   (function(){
     function tk(){var d=new Date(),e=$('kClock');if(e)e.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -4723,7 +4727,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   }
   function beam(){var l=$('kLed');if(!l)return;l.classList.add('beam');setTimeout(function(){l.classList.remove('beam')},350)}
   function takeAll(){
-    var b=S&&S.bin;if(!b||b.phase!=='pick'||b.tookAll)return;
+    var b=S&&S.bin;if(!b||b.phase!=='pick'||b.tookAll)return;if(ZA.d)zreset();
     b.tookAll=true;
     var L=b.items.filter(function(x){return x.loc==='bin'&&!x.done});
     function tira(it){var s2=freeStack();if(s2<0)s2=0;place(it,'tray',s2)}
@@ -4749,7 +4753,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     $('kKeyY').classList.toggle('on',on);say(on?'Lanterna ligada.':'Lanterna desligada.');return true;
   }
   $('kTorch').addEventListener('click',toggleTorch);
-  $('kKeyY').addEventListener('click',function(){beep();beam();if(S&&S.board){boardScan();return}var q=S&&S.bin&&S.bin.phase;if(q==='hand'){bipSel();return}if(q!=='pick'||S.bin.pal)$('kScan').click()});
+  $('kKeyY').addEventListener('click',function(){beep();beam();if(S&&S.board){boardScan();return}var q=S&&S.bin&&S.bin.phase;if(ZA.o&&ZA.d&&!S.bin.pal&&(q==='pick'||q==='hand')){zreset();finish();return}if(q==='hand'){bipSel();return}if(q!=='pick'||S.bin.pal)$('kScan').click()});
   window.addEventListener('hashchange',function(){if(S&&!S.over&&document.body.getAttribute('data-view')!=='cc'){clearTimers();S.over=true;S.bin=null;unfull();intro()}});
   ui();intro();
 })();
@@ -4763,20 +4767,20 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   var ROUNDS=[
     {title:'Primeiro bin',goal:'Bipe o bin certo. O coletor mostra o item solicitado. Toque em um item parecido e bipe até achar o certo. Depois, digite quantos desse item há no bin.',n:[3,4],dec:[1,2],t:150,sit:null},
     {title:'Itens parecidos misturados',goal:'No bin há itens quase iguais, com códigos diferentes. Bipar o item errado não gera erro: vá para o próximo. Se o coletor pedir recontagem, tire tudo e compare os 4 últimos dígitos de cada item. Só conta o código solicitado.',n:[3,5],dec:[2,3],t:150,sit:null},
-    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O Data Matrix pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[3,4],dec:[1,2],t:150,sit:'*pre',drawer:true},
+    {title:'Problema na etiqueta ou no bin',goal:'Veja a etiqueta e o estado do bin. O QR Code pode estar borrado, ou o bin pode estar quebrado e sem endereço (bin que não existe): localize pelos vizinhos e abra o andon sem bipar. Também pode faltar a divisória entre dois bins: dá para bipar, mas não para saber qual produto é de qual. Aí, abra o andon depois de bipar, no menu (?).',n:[3,4],dec:[1,2],t:150,sit:'*pre',drawer:true},
     {title:'Item danificado ou suspeita de roubo',goal:'Depois de bipar o bin, olhe com atenção o que há dentro dele. Se o problema for no item que você está contando (veja o código na etiqueta), abra o andon certo no menu (?). Se for de outro item, conte normalmente.',n:[3,4],dec:[1,2],t:150,sit:'*dmg'},
     {title:'Kit desfeito ou inseguro de contar',goal:'Observe o bin: um kit pode estar aberto, com as peças soltas, ou o bin pode ser inseguro para contar (líquido, vidro, objeto cortante). Abra o andon certo no menu (?). Se o kit for de outro item, com outro código, conte normalmente. Bin escuro: segure o botão amarelo e arraste o dedo para apontar a lanterna.',n:[3,4],dec:[1,2],t:150,sit:'*kit',dark:true},
-    {title:'Missão final',goal:'Trinta bins seguidos. Às vezes o coletor pede o mesmo produto, com o mesmo código, em bins vizinhos: repare na prateleira e já fique pronto para o próximo. A maioria é uma contagem tranquila, alguns estão vazios (laranja e N), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:1},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,drawer:true,type:'count',part:2},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:3},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,dark:true,type:'count',part:4},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:5},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:6},
+    {title:'Missão final',goal:'Trinta bins seguidos. Às vezes o coletor pede o mesmo produto, com o mesmo código, em bins vizinhos: repare na prateleira e já fique pronto para o próximo. A maioria é uma contagem tranquila, alguns estão vazios (laranja e N), alguns pedem recontagem e outros têm problema: etiqueta ruim, bin que não existe, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar. Com andon você perde a contagem, mas o tempo continua valendo. Boa sorte!',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:1},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,drawer:true,type:'count',part:2},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:3},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,dark:true,type:'count',part:4},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:5},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:6},
     {title:'Missão final',n:[0,0],dec:[0,0],t:130,sit:null,type:'count',vz:1,part:7},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:8},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,dark:true,type:'count',part:9},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:10},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:11},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:8},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,dark:true,type:'count',part:9},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:10},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:11},
     {title:'Missão final',n:[3,5],dec:[2,3],t:150,sit:null,type:'recount',part:12},
     {title:'Missão final',n:[3,5],dec:[2,3],t:150,sit:null,dark:true,type:'recount',part:13},
     {title:'Missão final',n:[3,5],dec:[2,3],t:150,sit:null,drawer:true,type:'recount',part:14},
@@ -4786,12 +4790,12 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     {title:'Missão final',n:[3,5],dec:[1,2],t:130,sit:'damaged',dark:true,type:'count',part:18},
     {title:'Missão final',n:[3,5],dec:[1,2],t:130,sit:'theft',type:'count',part:19},
     {title:'Missão final',n:[3,5],dec:[1,2],t:130,sit:'kit',drawer:true,type:'count',part:20},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:21},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:22},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:23},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',dark:true,part:24},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,type:'count',part:25},
-    {title:'Missão final',n:[1,3],dec:[1,2],t:130,sit:null,drawer:true,type:'count',part:26},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:21},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:22},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:23},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',dark:true,part:24},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,type:'count',part:25},
+    {title:'Missão final',n:[2,3],dec:[2,3],t:130,sit:null,drawer:true,type:'count',part:26},
     {title:'Missão final',n:[0,0],dec:[0,0],t:130,sit:null,type:'count',vz:1,part:27},
     {title:'Missão final',n:[3,5],dec:[2,3],t:150,sit:null,type:'recount',part:28},
     {title:'Missão final',n:[3,5],dec:[1,2],t:130,sit:'unsafe',type:'count',part:29},
@@ -4815,11 +4819,10 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   function note(t,cls){feed.textContent=t;feed.className='gfeed'+(cls?' '+cls:'')}
   function flash(c){if(c==='bad')errBeep();scr.classList.remove('ok','bad');scr.classList.add(c);niche.classList.add(c);setTimeout(function(){scr.classList.remove('ok','bad');niche.classList.remove('ok','bad')},650)}
   function fmt(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
-  /* rate = bins contados por hora. Bin com andon ou com erro não soma, mas o tempo dele vale; o caminho entre os bins também */
-  var META=100,RITMO=1.5,ANDAR=2.4;
+  /* rate = bins contados por hora. Bin com erro também soma (o erro só baixa a qualidade). Bin com andon não soma, mas o tempo dele vale; o caminho entre os bins também */
+  var META=100,RITMO=1.6,ANDAR=2.4;
   function rate(){return S.ok&&S.secs?S.ok/(S.secs*RITMO/3600):0}
-  /* o BPH do topo soma também os bins com erro, para não denunciar: o valor certo sai no resultado final */
-  function shown(){var h=(S.log||[]).filter(function(x){return x.notes.length&&!x.lost}).length;return S.secs?(S.ok+h)/(S.secs*RITMO/3600):0}
+  function shown(){return rate()}
   function stats(){
     var bph=shown(),q=S.done?(S.done-S.err.count)/S.done*100:100;
     $('rBph').textContent=S.done?fmt(bph):'—';$('rBph').className=S.done&&bph<100?'low':'';
@@ -5359,8 +5362,8 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
   function finishBin(){
     var b=S.bin;b.phase='done';b.hand=null;clearTimers();ui();
     (S.log=S.log||[]).push({n:b.k+1,addr:b.addr,sit:b.sit,notes:(b.notes||[]).slice(),av:b.aviso||'',drawer:b.drawer,dark:b.dark,lost:!!(b.sitDone||b.andon)});
-    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+anda(b);if(good&&!lost)S.ok++;stats();
-    var lg=S.log[S.log.length-1];lg.tb=(tb+anda(b))*RITMO;lg.rt=!good?'com erro, não entra no rate':lost?'andon, não entra no rate':'contado no rate';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
+    var tb=Math.max(1,b.total-b.left),lost=!!(b.sitDone||b.andon),good=!b.errd;S.done++;S.secs+=tb+anda(b);if(!lost)S.ok++;stats();
+    var lg=S.log[S.log.length-1];lg.tb=(tb+anda(b))*RITMO;lg.rt=lost?'andon, não entra no rate':good?'contado no rate':'contado no rate, com erro na qualidade';if(lost)note('Com andon, este bin não entra no rate, mas o tempo dele conta.','');
     var k=b.k;
     setTimeout(function(){
       if(!S||S.bin!==b)return;
@@ -5387,16 +5390,16 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     $('rTimeI').style.width='100%';$('rTime').className='gtime';
     cn.innerHTML=out?'<span class="qcol"><b>Sair da operação</b>'+icqaDm('OUT')+'<span>Logout</span></span>':'<span class="qcol"><b>Bipe a primeira posição</b><span class="dmv">'+icqaDm('OUT')+'</span></span>';cn.hidden=false;
     $('rScan').disabled=false;$('rHCap').textContent='';if(!out)$('rBinNo').textContent=(k+1)+'/'+ROUNDS.length;
-    if(out)icqaLogout($('rAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix de logout selecionado. Aperte o botão amarelo para bipar.')});
-    else icqaBoard($('rAisle'),2,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('Data Matrix do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
-    say(out?'Vá até a área de coletores, toque no Data Matrix de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no Data Matrix ao lado dela e aperte o botão amarelo.');
-    note(out?'O Data Matrix de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado da sua foto.');
+    if(out)icqaLogout($('rAisle'),function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code de logout selecionado. Aperte o botão amarelo para bipar.')});
+    else icqaBoard($('rAisle'),2,S.al,function(m){if(!S||!S.board)return;S.board.sel=m;say('QR Code do MOD '+m+' selecionado. Aperte o botão amarelo para bipar.')});
+    say(out?'Vá até a área de coletores, toque no QR Code de logout e aperte o botão amarelo.':'Ache a sua foto no quadro, toque no QR Code ao lado dela e aperte o botão amarelo.');
+    note(out?'O QR Code de logout fica pendurado na prateleira dos coletores.':'No quadro, a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado da sua foto.');
     if(!out){var bd=S.board,tela=cn.innerHTML,ms=$('rMsg').textContent;bd.lg=icqaLogin('r',2,say,flash,function(){bd.lg=null;cn.innerHTML=tela;$('rLabel').textContent='Início do serviço: quadro de alocação';say(ms)})}
   }
   function boardScan(){
     var q=S.board;if(q.busy)return;if(q.lg){q.lg.y();return}
-    if(!q.sel){say(q.out?'Toque no Data Matrix de logout e aperte o botão amarelo.':'Toque no Data Matrix do seu MOD no quadro e aperte o botão amarelo.');return}
-    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o Data Matrix do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('rAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
+    if(!q.sel){say(q.out?'Toque no QR Code de logout e aperte o botão amarelo.':'Toque no QR Code do seu MOD no quadro e aperte o botão amarelo.');return}
+    if(!q.out&&q.sel!==S.al.m){flash('bad');say('Este é o QR Code do MOD '+q.sel+'. Bipe o que está ao lado da sua foto.');q.sel='';$('rAisle').querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});return}
     flash('ok');q.busy=true;
     if(q.out){$('rAisle').classList.add('lgok');say('Logout feito. Coletor devolvido na prateleira.');setTimeout(function(){if(S&&S.board===q&&!S.over){S.board=null;end()}},1500);return}
     S.board=null;startBin(q.k);
@@ -5418,7 +5421,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     if(e.time)tips.push('Tempo esgotado: a meta da SRC é 100 BPH.');
-    tips.push('Meta da SRC: 100 BPH e 99,7% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com andon ou refeito por erro não soma, mas o tempo dele conta.');
+    tips.push('Meta da SRC: 100 BPH e 99,7% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
     if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
@@ -5464,7 +5467,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     try{$('jogosrc').scrollIntoView()}catch(e){}
   }
   function intro(){
-    $('rCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>6 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma só os bins contados: com <b>andon</b> ou com erro o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>164</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o Data Matrix do seu MOD fica ao lado dela. Toque nesse <b>Data Matrix</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>Data Matrix de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar.</li><li>O coletor mostra o <b>item solicitado</b>. Toque em um item parecido e aperte o <b>botão amarelo</b> para bipar. Se não for ele, <b>não gera erro</b>: vá para o próximo.</li><li>Às vezes o coletor pede o <b>mesmo produto, com o mesmo código</b>, em bins vizinhos, quase sempre com um só em cada bin: são itens de anistia. Repare na prateleira: se viu outro igual ali perto, já fique pronto. Mas confirme o endereço no coletor antes.</li><li>Quando você bipar o item certo, o coletor libera a quantidade. Digite <b>quantos itens iguais ao solicitado</b> há no bin e aperte <b>ENT</b>. <b>Não tem nenhum item no bin</b>? Aperte a tecla <b>laranja</b> e a letra <b>N</b> (a tecla 2).</li><li>Se pedir <b>recontagem</b>, arraste os produtos do bin para o carrinho (ou toque em <b>Tirar tudo para o carrinho</b>), <b>compare os 4 últimos dígitos</b> do código de cada item, conte só os do código solicitado, devolva tudo e digite de novo. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>.</li><li>No <b>?</b> ficam os <b>andons</b>. Antes de bipar o bin: código ilegível e bin que não existe. Depois: item danificado, suspeita de roubo, kit desfeito, inseguro de contar e bin sem divisória. No item danificado, na suspeita de roubo e no kit desfeito, arraste a <b>bolinha</b> (adesivo andon) até o produto com o problema, ou toque nela e depois no produto. No inseguro de contar, não toque no bin.</li><li>Para finalizar o bin: digite a quantidade e aperte <b>ENT</b>. Se o número bater com o sistema, o bin termina. Se pedir recontagem, digite o <b>mesmo número duas vezes</b>; se forem diferentes, o coletor pede de novo, e se repetir um número errado, conta como erro. Terminou as 6 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o Data Matrix de logout, na área de coletores.</li></ol><p><button type="button" id="rGo">Começar</button></p>';
+    $('rCard').innerHTML='<h3>Como jogar</h3><p>O jogo é uma sequência de <b>6 missões</b>. Cada missão concluída libera a próxima, e a dificuldade vai aumentando. <b>Durante o jogo, nada avisa que você errou</b>: os erros aparecem só no resultado final. O <b>rate (BPH)</b> soma todos os bins contados, mesmo os que têm erro: o erro só baixa a <b>qualidade</b>. Com <b>andon</b>, o bin não entra, mas o tempo continua correndo.</p><ol><li>Primeiro, faça o <b>login</b> bipando o seu crachá ou digitando o número dele e digite no <b>FC Menu</b> o código da contagem: <b>164</b>. Depois vem o <b>quadro de alocação</b>. Ache a sua foto: a coluna é a contagem, a linha é o piso e o QR Code do seu MOD fica ao lado dela. Toque nesse <b>QR Code</b> e aperte o botão amarelo: o coletor mostra o primeiro endereço. No fim, abra o menu <b>☰</b>, toque em <b>Sair</b> e bipe o <b>QR Code de logout</b>, na área de coletores.</li><li>Veja no coletor a rua, o nível e o número do bin. Na prateleira, toque nesse bin e aperte o <b>botão amarelo</b> do teclado do coletor para bipar.</li><li>O coletor mostra o <b>item solicitado</b>. Toque em um item parecido e aperte o <b>botão amarelo</b> para bipar. Se não for ele, <b>não gera erro</b>: vá para o próximo.</li><li>Às vezes o coletor pede o <b>mesmo produto, com o mesmo código</b>, em bins vizinhos, quase sempre com um só em cada bin: são itens de anistia. Repare na prateleira: se viu outro igual ali perto, já fique pronto. Mas confirme o endereço no coletor antes.</li><li>Quando você bipar o item certo, o coletor libera a quantidade. Digite <b>quantos itens iguais ao solicitado</b> há no bin e aperte <b>ENT</b>. <b>Não tem nenhum item no bin</b>? Aperte a tecla <b>laranja</b> e a letra <b>N</b> (a tecla 2).</li><li>Se pedir <b>recontagem</b>, arraste os produtos do bin para o carrinho (ou toque em <b>Tirar tudo para o carrinho</b>), <b>compare os 4 últimos dígitos</b> do código de cada item, conte só os do código solicitado, devolva tudo e digite de novo. Pelo botão, os itens vão <b>um por vez, e o tempo continua correndo</b>.</li><li>No <b>?</b> ficam os <b>andons</b>. Antes de bipar o bin: código ilegível e bin que não existe. Depois: item danificado, suspeita de roubo, kit desfeito, inseguro de contar e bin sem divisória. No item danificado, na suspeita de roubo e no kit desfeito, arraste a <b>bolinha</b> (adesivo andon) até o produto com o problema, ou toque nela e depois no produto. No inseguro de contar, não toque no bin.</li><li>Para finalizar o bin: digite a quantidade e aperte <b>ENT</b>. Se o número bater com o sistema, o bin termina. Se pedir recontagem, digite o <b>mesmo número duas vezes</b>; se forem diferentes, o coletor pede de novo, e se repetir um número errado, conta como erro. Terminou as 6 missões: abra o <b>☰</b>, toque em <b>Sair</b> e bipe o QR Code de logout, na área de coletores.</li></ol><p><button type="button" id="rGo">Começar</button></p>';
     $('rOver').hidden=false;
     $('rGo').addEventListener('click',start);
   }
@@ -5779,12 +5782,12 @@ window.icqaLogin=function(p,col,say,flash,done){
 };
 window.icqaBoard=function(el,col,al,pick){
   var FACE="<path d='M-11 4 Q-15 -26 -7 -48 Q0 -57 11 -53 Q17 -40 14 -20 Q12 -4 11 4Z' fill='#f07f22' stroke='#5c3a16' stroke-width='.8'/><path d='M-13.5 -17 Q0 -12 13.5 -17 L13 -11 Q0 -6 -13 -11Z' fill='#eef2f4'/><path d='M-3 -54 Q-6 -34 -4 -13 L1.5 -13 Q0 -34 3 -55Z' fill='#eef2f4'/><path d='M-11 2 H11 V7 H-11Z' fill='#20262b'/><g transform='translate(5 -56) rotate(5)'><path d='M-6 4 L-5 -9 H5 L6 4 Q0 8 -6 4Z' fill='var(--sk,#a9714c)'/><path d='M-11 -20 Q-12 -34 1 -35 Q12 -35 12.5 -24 L15 -18.5 Q15.4 -17 13 -16.6 L13 -13 Q13 -8 7 -7.5 Q0 -6.5 -4 -10 Q-10 -13 -11 -20Z' fill='var(--sk,#c08a63)' stroke='#7d4f33' stroke-width='.7'/><path d='M-4 -9 Q-13 -11 -13 -23 Q-13 -38 2 -38 Q13 -38 13.5 -28 Q7 -31 2 -29 Q3 -24 0 -21 Q-2 -23 -4 -20 Q-4 -16 -2 -14Z' fill='var(--hr,#2a1c14)'/><path d='M-3.6 -19.5 Q.5 -22 1 -18 Q.6 -14 -2.4 -14.6Z' fill='#b97f58' stroke='#7d4f33' stroke-width='.6'/><ellipse cx='9.4' cy='-21.5' rx='1.1' ry='1.5' fill='#21150e'/><path d='M6.8 -25 Q9.5 -26.6 12 -25' stroke='var(--hr,#2a1c14)' stroke-width='1.3' fill='none'/><path d='M8.6 -11.8 Q10.8 -11 12.6 -12' stroke='#7a3f2c' stroke-width='1.1' fill='none'/></g>",G=[['#5b3a1e','#d9a47c'],['#15110e','#7a4e33'],['#8a5a2a','#e3b48f'],['#3b3b3b','#b57d57'],['#a8632b','#e0ad86']],g=0,C=[['SBC','Simple Bin','#1f7a6d','1102'],['CC','Cycle','#2f6fb5','1101'],['SRC','Record','#b9560c','164']];
-  function face(me,m){var q=me?['#2a1c14','#c08a63']:G[g++%G.length];return "<span class='qaf"+(me?' me':'')+"' data-mc='"+m+"' role='button' tabindex='0' aria-label='"+(me?'Sua foto':'Foto de outra pessoa')+", com o Data Matrix do MOD "+m+"'><u><svg viewBox='-19 -104 48 57' style='--hr:"+q[0]+";--sk:"+q[1]+"' aria-hidden='true'><rect x='-60' y='-120' width='140' height='120' fill='#cfe0ec'/>"+FACE+"</svg>"+(me?'<b>Você</b>':'')+"</u><i>"+icqaDm(m)+"MOD "+m+"</i></span>"}
+  function face(me,m){var q=me?['#2a1c14','#c08a63']:G[g++%G.length];return "<span class='qaf"+(me?' me':'')+"' data-mc='"+m+"' role='button' tabindex='0' aria-label='"+(me?'Sua foto':'Foto de outra pessoa')+", com o QR Code do MOD "+m+"'><u><svg viewBox='-19 -104 48 57' style='--hr:"+q[0]+";--sk:"+q[1]+"' aria-hidden='true'><rect x='-60' y='-120' width='140' height='120' fill='#cfe0ec'/>"+FACE+"</svg>"+(me?'<b>Você</b>':'')+"</u><i>"+icqaDm(m)+"MOD "+m+"</i></span>"}
   var h="<div class='qat'><span class='qh'></span>",r,c;
   C.forEach(function(x){h+="<span class='qh' style='--q:"+x[2]+"'><b>"+x[0]+"</b><small>"+x[1]+"</small><em>"+x[3]+"</em></span>"});
   for(r=1;r<=3;r++){h+="<span class='qp'><b>P-"+r+"</b><small>piso "+r+"</small></span>";
     for(c=0;c<3;c++){var me=c===col&&r===al.p,ot=!me&&Math.random()<.65?face(false,Math.random()<.5?'S':'E'):'';h+="<span class='qc'"+(me?" aria-label='Sua foto: "+C[c][0]+", piso "+r+", MOD "+al.m+"'":'')+">"+(me?face(true,al.m):'')+ot+"</span>"}}
-  h="<div class='qaq'><span>Data Matrix do MOD</span>"+['S','E'].map(function(m){return "<button type='button' data-mod='"+m+"' aria-label='Data Matrix do MOD "+m+"'>"+icqaDm(m)+"<b>MOD "+m+"</b></button>"}).join('')+"</div>"+h+"</div>";
+  h="<div class='qaq'><span>QR Code do MOD</span>"+['S','E'].map(function(m){return "<button type='button' data-mod='"+m+"' aria-label='QR Code do MOD "+m+"'>"+icqaDm(m)+"<b>MOD "+m+"</b></button>"}).join('')+"</div>"+h+"</div>";
   el.classList.add('qab');el.innerHTML="<div class='qa'><div class='qtt'>Quadro de alocação</div><div class='qaw'>"+h+"</div></div>";
   /* vale o código ao lado da foto ou o da esquerda: é o mesmo código do MOD */
   el.querySelectorAll('[data-mod],[data-mc]').forEach(function(b){function go(){el.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');pick(b.getAttribute('data-mod')||b.getAttribute('data-mc'))}b.addEventListener('click',go);b.addEventListener('keydown',function(e){if(b.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}})});
@@ -5880,7 +5883,7 @@ window.icqaLogout=function(el,pick){
   /* correntes e ganchos presos na tábua de cima */
   o+="<path d='M82 107 V124M118 107 V124' stroke='#2b363e' stroke-width='3' stroke-dasharray='4 2.2'/><path d='M78 102 H85 V110 M114 102 H121 V110' stroke='#1b2630' stroke-width='3' fill='none'/>";
   el.classList.add('qab');
-  el.innerHTML="<div class='qa lg'><div class='qtt'>Área de coletores</div><div class='lgs'><svg viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>"+o+"</svg><button type='button' data-mod='OUT' aria-label='Data Matrix de logout'><b>LOGOUT</b>"+icqaDm('OUT')+"</button></div></div>";
+  el.innerHTML="<div class='qa lg'><div class='qtt'>Área de coletores</div><div class='lgs'><svg viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>"+o+"</svg><button type='button' data-mod='OUT' aria-label='QR Code de logout'><b>LOGOUT</b>"+icqaDm('OUT')+"</button></div></div>";
   var b=el.querySelector('[data-mod]');b.addEventListener('click',function(){b.classList.add('sel');pick('OUT')});
 };
 (function(){
@@ -5978,7 +5981,7 @@ window.icqaVira=function(niche,its){
   setTimeout(function(){d.remove()},1400)};
 </script><style>
 /* jogo dos pallets */
-.kcnt .palq{grid-column:1/-1;text-align:center;font:700 1.9rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.08em}.kcnt .palqt{grid-column:1/-1;text-align:center;font-size:.72rem}
+.kcnt .palq{grid-column:1/-1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:1.5em;margin:3px 0;padding:0 8px;background:#fff;color:#16212a;border:2px solid #16212a;border-radius:5px;font:700 1.6rem/1 "IBM Plex Mono",monospace;letter-spacing:.06em}.kcnt .palq:after{content:"";width:2px;height:1.05em;margin-left:3px;background:#16212a;animation:lgc 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.kcnt .palq:after{animation:none}}.kcnt .palqt{grid-column:1/-1;text-align:center;font-size:.72rem}
 .icc{background:linear-gradient(#3d4852,#262e35);border:2px solid #0d1114;border-radius:16px;padding:12px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
 .icv{background:#b9d3b0;border:2px solid #12171b;border-radius:7px;padding:4px 10px 6px;text-align:right;color:#14201a;font-family:"IBM Plex Mono",monospace;margin-bottom:10px}
 .icv small{display:block;height:17px;font-size:13px}.icv output{display:block;font-size:32px;line-height:1.1;font-weight:700}
