@@ -189,6 +189,7 @@ main a{color:var(--ok);font-weight:600}
 .estante .e{display:flex;align-items:center;gap:3px;margin:2px;padding:1px 3px;border:1px solid #6B7680;border-radius:3px;background:var(--l);color:#1B2630;font:700 .72rem/1.5 "IBM Plex Sans",sans-serif;white-space:nowrap}
 .estante .e svg{flex:0 0 14px;width:14px;height:14px;background:#fff}.estante .e b{flex:1;text-align:center;font-weight:700}
 .estante .an .e,.estante .da .e{background:#fff}
+.estante.colet{max-width:36rem}.estante.colet>.lgs{display:block;max-width:none;padding:0;border:0;background:#d3dbe1}.estante.colet button{opacity:1;cursor:default;animation:none;pointer-events:none}
 @media (max-width:719px){.estante{padding:.35rem}.estante>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 4px;padding:5px}.estante .x{display:none}.estante .v{height:3.9rem}.estante .e{font-size:.66rem;padding:1px 2px}}
 @media (max-width:380px){.estante .e{font-size:.6rem}}
 @media (max-width:340px){.estante .e{font-size:.52rem}.estante .e svg{flex-basis:11px;width:11px;height:11px}}
@@ -2109,8 +2110,18 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <h3 style="margin-top:2rem">Limpeza e guarda de equipamentos</h3>
     <div class="areas">
       <div class="area"><h3>Limpeza dos carrinhos</h3><ul><li>Mantenha os carrinhos limpos e sem lixo.</li><li>Faça a remoção do lixo antes de cada intervalo, sempre.</li><li>Descarte nas lixeiras. Item danificado que ficou no carrinho vai para o bin de anistia.</li><li>Depois de limpar, deixe o carrinho na rua correta, na demarcação azul.</li></ul></div>
-      <div class="area"><h3>Coletores e baterias</h3><p>Guarde os coletores e as baterias nos locais adequados. Os coletores ficam no ICQA.</p></div>
+      <div class="area"><h3>Coletores e baterias</h3><p>Tire a bateria e guarde o coletor na área de coletores do ICQA, com a tela para baixo e a ponta do scanner para o fundo da prateleira. A bateria vai para carregar nos lugares próprios para isso.</p></div>
     </div>
+    <h3 style="margin-top:2rem" id="area-coletores">Área de coletores</h3>
+    <p>É a prateleira do ICQA onde ficam os coletores. É daqui que você pega o seu no começo do serviço, e é aqui que você devolve no fim.</p>
+    <div class="estante colet" id="colRack" role="img" aria-label="Prateleira da área de coletores. À esquerda, os coletores deitados com a tela para baixo, a ponta do scanner para o fundo e sem bateria, e a plaquinha com o QR Code de logout. À direita, as caixinhas azuis do ICQA, vazias e empilhadas. Embaixo, fitas, tesouras e canetas"></div>
+    <ul>
+      <li><b>À esquerda:</b> os coletores, deitados com a <b>tela para baixo</b>, a ponta do scanner para o <b>fundo da prateleira</b> e <b>sem a bateria</b>. Assim cabem mais coletores.</li>
+      <li><b>À direita:</b> as caixinhas do ICQA, guardadas vazias e empilhadas.</li>
+      <li><b>Embaixo:</b> fitas, tesouras e canetas.</li>
+      <li><b>QR Code de logout:</b> fica pendurado entre os coletores. Bipe esse código para sair do sistema antes de guardar o coletor.</li>
+      <li><b>Baterias:</b> não ficam nesta prateleira. Coloque a sua para carregar nos lugares próprios para isso na operação.</li>
+    </ul>
     <h3 style="margin-top:2rem">Anistia e danificado</h3>
     <p>Cada um destes bins tem um uso certo. Os dois ficam um ao lado do outro:</p>
     <div class="estante" id="anisRack" role="img" aria-label="Prateleira de bins com 5 níveis. No nível do meio, os dois bins do canto são o de anistia, com fundo azul, e o de danificado, com fundo vermelho. A etiqueta deles traz o nome no lugar do endereço"></div>
@@ -2374,7 +2385,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <p class="lead">Contagem simples de bin. É o ponto de partida de quem começa no ICQA.</p>
     <p><a class="gotogame" href="#jogo">Ir para o jogo da SBC ↓</a></p>
     
-    <div class="sbcvideo"><h3>Vídeo do treinamento de SBC</h3><video controls preload="none" playsinline poster="midia/capa-sbc-2158757c.jpg" aria-label="Vídeo animado do treinamento de SBC, com narração e música de fundo, e legendas"><source src="midia/video-sbc-2dd0cbdd.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 4min10.</p></div>
+    <div class="sbcvideo"><h3>Vídeo do treinamento de SBC</h3><video controls preload="none" playsinline poster="midia/capa-sbc-2158757c.jpg" aria-label="Vídeo animado do treinamento de SBC, com narração e música de fundo, e legendas"><source src="midia/video-sbc-923d295b.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 4min10.</p></div>
     <h3>O que você faz</h3>
     <p>Conte o número total de itens em um bin.</p>
     <h3>Metas</h3>
@@ -2459,7 +2470,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <h2>Cycle Count (CC)</h2>
     <p class="lead">Contagem cíclica. Vem depois da SBC.</p>
     <p><a class="gotogame" href="#jogocc">Ir para o jogo da CC ↓</a></p>
-    <div class="sbcvideo"><h3>Vídeo do treinamento de CC</h3><video controls preload="none" playsinline poster="midia/capa-cc-e9b6e565.jpg" aria-label="Vídeo animado do treinamento de CC, com narração e música de fundo, e legendas"><source src="midia/video-cc-c6d80b6f.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 5min40.</p></div>
+    <div class="sbcvideo"><h3>Vídeo do treinamento de CC</h3><video controls preload="none" playsinline poster="midia/capa-cc-e9b6e565.jpg" aria-label="Vídeo animado do treinamento de CC, com narração e música de fundo, e legendas"><source src="midia/video-cc-e8ae90c2.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 5min40.</p></div>
     
     <h3>O que você faz</h3>
     <p>Com o scanner, escaneie o código de barras de todos os itens de um bin específico.</p>
@@ -2491,7 +2502,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <p>Quando surgir um problema, abra o andon no menu <b>?</b>, no alto da tela do coletor. Os andons mudam conforme você já bipou o bin ou ainda não.</p>
     <div class="areas">
       <div class="area"><h3>Antes de bipar o bin</h3><ul>
-        <li><b>Código de barras ilegível:</b> o coletor não lê o código do bin.</li>
+        <li><b>Etiqueta de escaninho ilegível:</b> o coletor não lê o código do bin.</li>
         <li><b>Bin não existe:</b> o endereço pedido não está na prateleira.</li>
       </ul></div>
       <div class="area"><h3>Depois de bipar o bin</h3><ul>
@@ -2571,7 +2582,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     <h2>Simple Record Count (SRC)</h2>
     <p class="lead">Contagem de registros.</p>
     <p><a class="gotogame" href="#jogosrc">Ir para o jogo da SRC ↓</a></p>
-    <div class="sbcvideo"><h3>Vídeo do treinamento de SRC</h3><video controls preload="none" playsinline poster="midia/capa-src-019363e2.jpg" aria-label="Vídeo animado do treinamento de SRC, com narração e música de fundo, e legendas"><source src="midia/video-src-003a0e16.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 4min35.</p></div>
+    <div class="sbcvideo"><h3>Vídeo do treinamento de SRC</h3><video controls preload="none" playsinline poster="midia/capa-src-019363e2.jpg" aria-label="Vídeo animado do treinamento de SRC, com narração e música de fundo, e legendas"><source src="midia/video-src-872f6c6d.mp4" type="video/mp4"></video><p class="vidnote">Vídeo com narração e música de fundo, e legendas na tela. Dura cerca de 4min35.</p></div>
     
     <h3>O que você faz</h3>
     <p>O scanner mostra um item específico para você procurar no bin. Escaneie o código de barras e conte somente esse item, ou seja, os que têm o mesmo código de barras.</p>
@@ -2933,7 +2944,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
       a('O mesmo produto em vários bins','Às vezes o coletor pede o <b>mesmo produto, com o mesmo código</b>, em bins vizinhos, quase sempre com um só em cada: são itens de anistia. Viu outro igual ali perto? Já fique pronto, mas <b>confirme o endereço</b> no coletor.',function(){
         return [0,1,2].map(function(i){return bin(20+i*122,62,116,104,[A[[0,2,5][i]],[1,'#D9A441']],'A90'+(i+1),'#a5dab8',i===0)}).join('')+curva(110,48,212,50,22)+curva(236,48,336,50,22)+T(200,228,18,'mesmo código: 4821')});
     }
-    a('Achou um problema? Abra o andon','Toque no <b>?</b>, no alto do coletor. <b>Antes de bipar o bin</b>: código ilegível e bin que não existe. <b>Depois de bipar</b>: '+(cc?'múltiplos códigos, etiqueta do produto ilegível, ':'')+'danificado, suspeita de roubo, kit desfeito, inseguro de contar e sem divisória.',function(){
+    a('Achou um problema? Abra o andon','Toque no <b>?</b>, no alto do coletor. <b>Antes de bipar o bin</b>: etiqueta de escaninho ilegível e bin que não existe. <b>Depois de bipar</b>: '+(cc?'múltiplos códigos, etiqueta do produto ilegível, ':'')+'danificado, suspeita de roubo, kit desfeito, inseguro de contar e sem divisória.',function(){
       return pos(icqaDec('damaged',0)[0],14,28,118,90)+T(73,134,13,'Danificado')+pos(icqaDec('theft',0)[0],138,28,118,90)+T(197,134,13,'Suspeita de roubo')+pos(icqaDec('kit',0)[0],14,146,118,90)+T(73,252,13,'Kit desfeito')+P('M197 156L234 222H160Z','#f2c230',K,3)+T(197,212,34,'!')+T(197,252,13,'Inseguro de contar')+col(270,14,tela(['Andon'])+R(18,58,84,20,'#eef2f4',4)+R(18,84,84,20,'#eef2f4',4)+P('M28 68H92M28 94H80','','#8f9aa2',3),'#fff')+"<circle cx='372' cy='31.5' r='14' fill='none' stroke='#d0453a' stroke-width='4'/>"});
     a('Cole a bolinha no produto','No item danificado, na suspeita de roubo'+(cc?', no kit desfeito, nos múltiplos códigos e na etiqueta ilegível':' e no kit desfeito')+', <b>arraste a bolinha</b> até o produto com o problema, ou toque nela e depois nele. No <b>inseguro de contar</b>, não toque no bin.',function(){
       return bin(30,24,340,140,[A[0]],'','#a5dab8')+prod(2,284,162,72,'#7FB7D9')+prod(0,46,162,72,'#E08A6B')+R(160,40,80,122,'#2c1d11',0,0)+P('M160 162H240V151H160Z','#8d6a44')+pos(icqaDec('damaged',0)[0],132,66,136,98)+bola(200,112,15)+bola(200,226,18)+P('M200 200V142','','#1f5fae',4)+P('M190 153L200 140L210 153','','#1f5fae',4)+T(230,232,15,'bolinha do andon','','start')});
@@ -3384,10 +3395,10 @@ window.icqaVoz=(function(){
   function afterItem(){}
   function flip(){}
 
-  var SITN={illegible:'código de barras ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
-  var MENU_PRE=[['illegible','Código de barras ilegível'],['nobin','O bin não existe']];
+  var SITN={illegible:'etiqueta de escaninho ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
+  var MENU_PRE=[['illegible','Etiqueta de escaninho ilegível'],['nobin','O bin não existe']];
   var MENU_POST=[['damaged','Item danificado'],['theft','Suspeita de roubo'],['kit','Kit desfeito'],['unsafe','Inseguro de contar'],['nodiv','Bin sem divisória']];
-  var OKMSG={illegible:'Andon aberto: código de barras ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
+  var OKMSG={illegible:'Andon aberto: etiqueta de escaninho ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
   function showSit(b){
     if(b.sit==='nodiv'){icqaDuasEtq(niche,b.par);return}
     if(b.sit==='unsafe'){if(b.items.length<=6)niche.classList.add('kone');icqaPerigo(niche);return}
@@ -3654,7 +3665,7 @@ window.icqaVoz=(function(){
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
     if(e.qty)tq.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
-    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
+    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver etiqueta de escaninho ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.5?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
@@ -4633,10 +4644,10 @@ window.icqaVoz=(function(){
     ui();
   }
 
-  var SITN={etiq:'etiqueta do produto ilegível',illegible:'código de barras ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
-  var MENU_PRE=[['illegible','Código de barras ilegível'],['nobin','O bin não existe']];
+  var SITN={etiq:'etiqueta do produto ilegível',illegible:'etiqueta de escaninho ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
+  var MENU_PRE=[['illegible','Etiqueta de escaninho ilegível'],['nobin','O bin não existe']];
   var MENU_POST=[['multi','Múltiplos códigos'],['etiq','Etiqueta do produto ilegível'],['damaged','Item danificado'],['theft','Suspeita de roubo'],['kit','Kit desfeito'],['unsafe','Inseguro de contar'],['nodiv','Bin sem divisória']];
-  var OKMSG={illegible:'Andon aberto: código de barras ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
+  var OKMSG={illegible:'Andon aberto: etiqueta de escaninho ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
   function showSit(b){
     if(b.sit==='nodiv'){icqaDuasEtq(niche,b.par);return}
     if(b.sit==='unsafe'){if(b.items.length<=6)niche.classList.add('kone');icqaPerigo(niche);return}
@@ -4856,7 +4867,7 @@ window.icqaVoz=(function(){
     if((S.log||[]).some(function(x){return x.notes.some(function(n){return /sem bipar/.test(n)})}))tq.push('Item sem bipar: o coletor deixa finalizar o bin mesmo assim, e a contagem sai errada. Antes de finalizar, confira se você bipou todos os itens.');
     if(e.same)tq.push('Dois códigos do mesmo nível: não escolha um. Abra o andon de múltiplos códigos escaneáveis e cole um adesivo visível no bin.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
-    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito, inseguro de contar, etiqueta do produto ilegível ou dois códigos do mesmo nível, abra o andon certo no menu do coletor (?).');
+    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver etiqueta de escaninho ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito, inseguro de contar, etiqueta do produto ilegível ou dois códigos do mesmo nível, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<30?' (abaixo da meta de 30)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Prioridade errada</dt><dd>'+e.prio+'</dd><dt>Mesmo nível sem andon</dt><dd>'+e.same+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
@@ -5426,10 +5437,10 @@ window.icqaVoz=(function(){
   }
   function flip(){}
 
-  var SITN={illegible:'código de barras ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
-  var MENU_PRE=[['illegible','Código de barras ilegível'],['nobin','O bin não existe']];
+  var SITN={illegible:'etiqueta de escaninho ilegível',nobin:'bin não existe',nodiv:'bin sem divisória',unsafe:'inseguro de contar',damaged:'item danificado',theft:'suspeita de roubo',kit:'kit desfeito'};
+  var MENU_PRE=[['illegible','Etiqueta de escaninho ilegível'],['nobin','O bin não existe']];
   var MENU_POST=[['damaged','Item danificado'],['theft','Suspeita de roubo'],['kit','Kit desfeito'],['unsafe','Inseguro de contar'],['nodiv','Bin sem divisória']];
-  var OKMSG={illegible:'Andon aberto: código de barras ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
+  var OKMSG={illegible:'Andon aberto: etiqueta de escaninho ilegível. Segue para o próximo bin.',nobin:'Andon aberto: o bin não existe. Segue para o próximo bin.',nodiv:'Andon aberto: bin sem divisória. Segue para o próximo bin.',damaged:'Andon aberto: item danificado, separado do estoque. Segue para o próximo bin.',theft:'Andon aberto: suspeita de roubo reportada. Segue para o próximo bin.',kit:'Andon aberto: kit desfeito, com peças soltas no bin. Segue para o próximo bin.',unsafe:'Andon aberto: inseguro de contar. Não toque no bin. Segue para o próximo bin.'};
   function showSit(b){
     if(b.sit==='nodiv'){icqaDuasEtq(niche,b.par);return}
     if(b.sit==='unsafe'){if(b.items.length<=6)niche.classList.add('kone');icqaPerigo(niche);return}
@@ -5710,7 +5721,7 @@ window.icqaVoz=(function(){
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
     if(e.qty)tq.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
-    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
+    if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver etiqueta de escaninho ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
     if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
     var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
@@ -6157,18 +6168,26 @@ window.icqaCaixa=function(x,y,e,t){
 window.icqaLogout=function(el,pick){
   /* 4 prateleiras e 3 colunas: coletores à esquerda, caixinhas vazias empilhadas à direita, fitas e miudezas embaixo */
   var W=560,H=422,B=[104,206,308,410],o='',k,y;
-  function col(x,y,on){ /* coletor de frente no berço carregador; y é a tábua */
-    return "<g transform='translate("+x+" "+y+")'"+(on?" class='lgc'":'')+"><path d='M-13 -76 Q-13 -80 -9 -80 H9 Q13 -80 13 -76 L12.5 -52 L9.5 -44 V-12 H-9.5 V-44 L-12.5 -52Z' fill='#23292e' stroke='#0d1114' stroke-width='1'/><rect x='-10' y='-76.5' width='20' height='21' rx='1.5' fill='#1f6fd6'/><rect x='-10' y='-76.5' width='20' height='4.5' rx='1.5' fill='#1554a8'/><rect x='-7.5' y='-69' width='15' height='10' rx='1' fill='#f4f8fb'/><path d='M-1.2 -67.5L-3.4 -63.6H-.6L-1.6 -60.6L2.6 -65H0L1.4 -67.5Z' fill='#2e9e59'/><rect x='-3.4' y='-51.5' width='6.8' height='3.6' rx='1.6' fill='#f2c230'/>"
-      +[0,1,2,3,4].map(function(q){return [-6.9,-2.1,2.7].map(function(z){return "<rect x='"+z+"' y='"+(-45.5+q*5.6)+"' width='4.2' height='3.8' rx='.9' fill='"+(q>2?'#d9dee2':'#9aa5ad')+"'/>"}).join('')}).join('')+"</g>"}
-  function berco(x,y,cheio){return "<g transform='translate("+x+" "+y+")'><path d='M-17 0 L-15 -17 Q-14.6 -19 -12.6 -19 H12.6 Q14.6 -19 15 -17 L17 0Z' fill='#343d45' stroke='#12171b' stroke-width='1'/><rect x='-10.5' y='-19' width='21' height='5' fill='#14191d'/><circle cx='0' cy='-6.5' r='2.3' fill='"+(cheio?'#3ddc7a':'#f0a52a')+"'/></g>"}
+  function col(x,y,on){ /* coletor guardado: deitado, com a tela para baixo, a ponta do scanner para o fundo da prateleira, o cabo para cima e sem a bateria (vão vazio nas costas); y é a tábua */
+    return "<g transform='translate("+x+" "+y+")'"+(on?" class='lgc'":'')+"><path d='M-13.500 -1L-15 -17H15L13.500 -1Q0 2 -13.500 -1Z' fill='#1b2630' opacity='.32'/>"
+      /* ponta do scanner, mais larga, lá no fundo */
+      +"<path d='M-12.400 -21.500H12.400L14.200 -15V-10.500H-14.200V-15Z' fill='#4a545c' stroke='#0d1114' stroke-width='.9' stroke-linejoin='round'/><path d='M-14.200 -15H14.200V-10Q14.200 -9 13 -9H-13Q-14.200 -9 -14.200 -10Z' fill='#20262b' stroke='#0d1114' stroke-width='.9'/><path d='M-13.400 -12H-11M11 -12H13.400' stroke='#c9ad42' stroke-width='2'/>"
+      /* costas até a ponta do teclado, com o vão da bateria vazio */
+      +"<path d='M-9.600 -16.500H9.600L11.600 -9.500H-11.600Z' fill='#5a656e' stroke='#0d1114' stroke-width='.9' stroke-linejoin='round'/><path d='M-7.200 -14.800H7.200L8.400 -10.600H-8.400Z' fill='#0a0d0f' stroke='#a3afb8' stroke-width='.7' stroke-linejoin='round'/><path d='M-4.800 -12h1.700v1h-1.700zM-1.900 -12h1.700v1h-1.700zM1 -12h1.700v1h-1.700zM3.900 -12h1.700v1h-1.700z' fill='#e0b23c'/>"
+      /* frente: a ponta do teclado, com as teclas encostadas na tábua */
+      +"<path d='M-11.600 -9.500H11.600V-3.400Q11.600 -1.800 10 -1.800H-10Q-11.600 -1.800 -11.600 -3.400Z' fill='#2a3137' stroke='#0d1114' stroke-width='1' stroke-linejoin='round'/><path d='M-10.400 -8.300H10.400' stroke='#6d7882' stroke-width='.9'/><rect x='-3.600' y='-6.400' width='7.200' height='2.200' rx='.9' fill='#0d1114'/><path d='M-8.500 -1.800h3v1.600h-3zM-3.800 -1.800h3v1.600h-3zM.8 -1.800h3v1.600h-3zM5.500 -1.800h3v1.600h-3z' fill='#dfe4e7'/>"
+      /* cabo, visto por trás */
+      +"<path d='M-5.600 -15.500Q-4.900 -26 -5.400 -38Q-7.400 -43 -7.200 -47Q-6.800 -52.500 0 -52.500Q6.800 -52.500 7.200 -47Q7.400 -43 5.400 -38Q4.900 -26 5.600 -15.500Q0 -13.200 -5.600 -15.500Z' fill='#333b42' stroke='#0d1114' stroke-width='1' stroke-linejoin='round'/><ellipse cx='0' cy='-47.600' rx='5.400' ry='3.300' fill='#525d66' stroke='#171b1f' stroke-width='.6'/><path d='M-2.800 -40Q-2 -28 -2.900 -18' fill='none' stroke='#66727c' stroke-width='1.500' stroke-linecap='round'/><path d='M-5.300 -37Q0 -35 5.300 -37M-5.200 -33Q0 -31 5.200 -33' fill='none' stroke='#12171b' stroke-width='.9'/></g>"}
   function anel(x,y,r,cor,z){var m=r*.66,w=r*.68;return "<g transform='translate("+x+" "+(y-r)+")' fill='none'><circle r='"+r+"' fill='#1b2630'/><circle r='"+m+"' stroke='"+cor+"' stroke-width='"+(w-1.2)+"'/>"+(z?"<circle r='"+m+"' stroke='#1b2630' stroke-width='"+(w-1.2)+"' stroke-dasharray='"+(m*6.283/12).toFixed(2)+"'/>":"<circle r='"+(m+1)+"' stroke='#fff' stroke-width='1.1' opacity='.4' stroke-dasharray='"+(m*1.5).toFixed(1)+" 200' transform='rotate(-150)'/>")+"<circle r='"+(r*.34)+"' fill='#8a99a5' stroke='#b98a55' stroke-width='"+(r*.13)+"'/></g>"}
   function deitada(x,y,w,h,cor,z){var p='';if(z)for(var q=0;q<w;q+=9)p+="M"+(x-w/2+q)+" "+y+"l4 "+(-h)+"h4.5l-4 "+h+"z";
     return "<rect x='"+(x-w/2)+"' y='"+(y-h)+"' width='"+w+"' height='"+h+"' fill='"+cor+"'/><path d='"+p+"' fill='#1b2630'/><rect x='"+(x-w/2)+"' y='"+(y-h)+"' width='"+w+"' height='"+h+"' rx='2.2' fill='none' stroke='#1b2630' stroke-width='1.2'/><rect x='"+(x-w/2+2)+"' y='"+(y-h+1.6)+"' width='"+(w-4)+"' height='1.5' fill='#fff' opacity='.4'/>"}
   var AZ='#2f86d6',PR='#b9c2c9',ZE='#f5c518',DU='#e9dfae',MA='#b9824a',VD='#3a9d5d',VM='#d2453c';
   for(k=0;k<4;k++){y=B[k];
     o+="<rect x='14' y='"+(y-93)+"' width='532' height='93' fill='#d3dbe1'/><rect x='14' y='"+(y-93)+"' width='532' height='12' fill='#9fadb8' opacity='.55'/>";
+    /* o fundo da tábua, para dar profundidade */
+    o+="<path d='M26 "+(y-19)+"H534L546 "+y+"H14Z' fill='#aebbc5'/><path d='M26 "+(y-19)+"H534' stroke='#93a2ad' stroke-width='1'/>";
     /* colunas 1 e 2: coletores (o espaço da plaquinha fica na coluna 1); coluna 3: caixinhas vazias, empilhadas */
-    if(k<3){(k===1?[37,163,214,255,296,337]:[37,78,119,160,214,255,296,337]).forEach(function(x,q){var v=k===1?q===3:q===(k?2:6);o+=(k===1&&v?col(x,y,true):v?'':col(x,y))+berco(x,y,!v)});
+    if(k<3){(k===1?[34,167,212,244,276,308,342]:[34,67,100,133,167,212,244,276,308,342]).forEach(function(x,q){o+=k===1&&q===4?col(x,y,true):q===(k?k===2?3:-1:7)?'':col(x,y)});
       [404,459.5,515].forEach(function(x){for(var q=0;q<3;q++)o+=icqaCaixa(x,y-q*27.2,.8,2)})}
     if(k===3){
       /* coluna 1: zebrada, azul e silver tape */
@@ -6188,11 +6207,14 @@ window.icqaLogout=function(el,pick){
   [184,367].forEach(function(x){o+="<rect x='"+x+"' y='8' width='9' height='"+(H-12)+"' fill='#566a77'/><rect x='"+x+"' y='8' width='2.4' height='"+(H-12)+"' fill='#8fa1ad'/>"});
   /* correntes e ganchos presos na tábua de cima */
   o+="<path d='M82 107 V124M118 107 V124' stroke='#2b363e' stroke-width='3' stroke-dasharray='4 2.2'/><path d='M78 102 H85 V110 M114 102 H121 V110' stroke='#1b2630' stroke-width='3' fill='none'/>";
+  /* sem pick, é só ilustração (Boas práticas, colRack) */
+  if(!pick){el.innerHTML="<div class='lgs'><svg viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>"+o+"</svg><button type='button' disabled tabindex='-1' aria-hidden='true'><b>LOGOUT</b>"+icqaDm('OUT')+"</button></div>";return}
   el.classList.add('qab');
   el.innerHTML="<div class='qa lg'><div class='qtt'>Área de coletores</div><div class='lgs'><svg viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>"+o+"</svg><button type='button' data-mod='OUT' aria-label='QR Code de logout'><b>LOGOUT</b>"+icqaDm('OUT')+"</button></div></div>";
   var b=el.querySelector('[data-mod]');b.addEventListener('click',function(){b.classList.add('sel');pick('OUT')});
 };
 (function(){
+  var ar=document.getElementById('colRack');if(ar)icqaLogout(ar);
   ['bTray','kTray','rTray'].forEach(function(id){var v=document.querySelector('#'+id+' .gcb');if(v)v.insertAdjacentHTML('beforeend','<g class="cxi">'+icqaCaixa(84,199,1.2,1)+'</g>')});
 })();
 </script><style>
