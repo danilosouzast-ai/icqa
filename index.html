@@ -3013,35 +3013,36 @@ window.icqaFood=(function(){
 @media (max-width:600px),(max-height:760px){.gcard:has(.voz){padding:.9rem 1rem!important}.gcard:has(.voz) p{font-size:.95rem!important;line-height:1.4!important;margin:0 0 .55rem!important}.gcard:has(.voz) p:last-child{margin:0!important}.gcard .voz{margin:0 0 .5rem!important}}
 </style>
 <script>
-/* voz das missões: toca ao abrir a tela da missão; para ao começar, sair ou trocar de aba. Quem para o áudio no meio não ouve os próximos sozinho, só pelo botão */
+/* resultado final: as dicas em "Para melhorar" dependem das metas. BPH na meta: nada sobre o ritmo. Qualidade na meta: nada sobre a qualidade.
+   Com as duas na meta, não há "Para melhorar"; os avisos de "Atenção" continuam. tips: do processo; tq: da qualidade */
+window.icqaMelhora=function(o){
+  var b=Math.round(o.bph*10)/10>=o.meta,q=Math.round(o.q*10)/10>=o.mq,n=String(o.mq).replace('.',',');
+  if(b&&q)return '<p><b>Você bateu as metas de BPH e de qualidade. Boa!</b> Agora faça o mesmo no bin de verdade, com a mesma atenção.</p>';
+  var L=(q?[]:o.tq).concat(o.tips);
+  if(!q)L.push('Qualidade: a meta da '+o.j+' é '+n+'%. O que baixa a qualidade: '+o.regra+'.');
+  if(!b)L.push('Ritmo: a meta da '+o.j+' é '+o.meta+' BPH'+(o.min?', '+o.min:'')+'. O rate é a quantidade de bins contados por hora. Bin com erro também soma. Bin com andon não soma, e o tempo dele conta.'+(o.time?' O tempo do bin esgotou em '+o.time+(o.time>1?' bins.':' bin.'):''));
+  return (b?'<p><b>Você bateu a meta de BPH. Boa!</b></p>':q?'<p><b>Você bateu a meta de qualidade. Boa!</b></p>':'')+'<h4>Para melhorar</h4><ul>'+L.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'};
+/* voz das missões: nunca toca sozinha, só quando a pessoa aperta o botão (pedido do usuário); para ao começar, sair ou trocar de aba */
 window.icqaVoz=(function(){
   var VOZ=['01-d6162ac9','02-00bcce69','03-56f7020e','04-5d783cb3','05-dd819a82','06-0204e54d','07-deaa57a1','08-5772184d','09-9bc8443b','10-0b3e25e1','11-96596275','12-71d98a96','13-d5bb3174','14-cccbdcfb','15-702ed1d8'];
   /* missão de cada jogo -> gravação (os textos iguais usam a mesma) */
-  var Q={b:[1,2,3,4,5,6],k:[7,8,9,3,4,5,10],r:[11,12,3,13,14,15]},a=new Audio(),bt=null,quieto=false,pronto=false,tm=0,ini=0;
-  a.preload='auto';
-  var I={0:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 9h4l5-4v14l-5-4H4z' fill='currentColor'/><path d='M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>",1:"<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2' fill='currentColor'/></svg>"};
+  var Q={b:[1,2,3,4,5,6],k:[7,8,9,3,4,5,10],r:[11,12,3,13,14,15]},a=new Audio(),bt=null,tm=0;
+  a.preload='none';
+  var I={0:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.500 L19.500 12 L7 19.500Z' fill='currentColor' stroke='currentColor' stroke-width='1.500' stroke-linejoin='round'/></svg>",1:"<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2' fill='currentColor'/></svg>"};
   function pinta(){if(!bt)return;var on=!a.paused&&!a.ended;bt.setAttribute('aria-pressed',on?'true':'false');bt.innerHTML=I[on?1:0]+'<span>'+(on?'Parar o áudio':'Ouvir a missão')+'</span>'}
-  function para(){clearInterval(tm);clearTimeout(ini);if(!a.paused)a.pause();pinta()}
+  function para(){clearInterval(tm);if(!a.paused)a.pause();pinta()}
   function toca(){
     try{a.currentTime=0}catch(e){}
     var p=a.play();if(p&&p.catch)p.catch(function(){pinta()});
     clearInterval(tm);tm=setInterval(function(){if(!bt||!bt.isConnected||!bt.getClientRects().length||document.hidden)para()},150);
   }
   ['play','playing','pause','ended'].forEach(function(e){a.addEventListener(e,function(){if(e==='ended')clearInterval(tm);pinta()})});
-  /* no iPhone, o som só toca sozinho depois de liberado por um toque da pessoa */
-  document.addEventListener('click',function(e){
-    if(pronto||!e.target.closest||!e.target.closest('.game'))return;pronto=true;
-    if(a.getAttribute('src'))return;
-    a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';var p=a.play();if(p&&p.catch)p.catch(function(){});
-  },true);
-  return {audio:a,para:para,missao:function(card,j,m,retry){
+  return {audio:a,para:para,missao:function(card,j,m){
     var n=Q[j]&&Q[j][m-1];if(!n)return;
     para();bt=document.createElement('button');bt.type='button';bt.className='voz';
-    bt.addEventListener('click',function(){if(!a.paused&&!a.ended){quieto=true;para()}else{quieto=false;toca()}});
+    bt.addEventListener('click',function(){if(!a.paused&&!a.ended)para();else toca()});
     card.querySelector('h3').insertAdjacentElement('afterend',bt);
     a.src='midia/missao-'+VOZ[n-1]+'.mp3';pinta();
-    /* espera um pouco: na primeira partida, as instruções entram logo no lugar deste cartão */
-    var eu=bt;clearTimeout(ini);if(!quieto&&!retry)ini=setTimeout(function(){if(eu===bt&&eu.isConnected&&eu.getClientRects().length&&a.paused&&!document.hidden)toca()},350);
   }};
 })();
 </script>
@@ -3649,23 +3650,19 @@ window.icqaVoz=(function(){
   function end(){
     clearTimers();S.over=true;
     var bph=rate(),q=S.done?(S.done-S.err.count)/S.done*100:100,nb=bph>best();if(nb)saveBest(bph);
-    var e=S.err,tips=[];
+    var e=S.err,tips=[],tq=[];
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
-    if(e.qty)tips.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
+    if(e.qty)tq.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
     if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
-    if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
-    if(e.time)tips.push('Tempo esgotado: a meta da SBC é 100 BPH.');
-    tips.push('Meta da SBC: 100 BPH e 99,5% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
-    if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
-    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.5?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
+    if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
+    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.5?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
     var bad=(S.log||[]).filter(function(x){return x.notes.length});
-    if(bad.length)h=h.replace(/<ul>$/,'')+'<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h=h.replace(/(<h4>Para melhorar<\/h4>)?<ul>$/,'')+'<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    tips.forEach(function(t){h+='<li>'+t+'</li>'});
-    h+='</ul>'+LG+'<p><button type="button" id="bAgain">Jogar de novo</button> <button type="button" id="bClose">Fechar</button> <a href="#sbc">Rever o treinamento SBC</a></p>';
+    if(bad.length)h+='<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol>';
+    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h+='<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol>';
+    h+=icqaMelhora({j:'SBC',bph:bph,meta:100,q:q,mq:99.5,tips:tips,tq:tq,time:e.time,regra:'só o erro de contagem'})+LG+'<p><button type="button" id="bAgain">Jogar de novo</button> <button type="button" id="bClose">Fechar</button> <a href="#sbc">Rever o treinamento SBC</a></p>';
     $('bCard').innerHTML=h;$('bOver').hidden=false;
     $('bAgain').addEventListener('click',start);$('bClose').addEventListener('click',exitGame);$('bAgain').focus();
   }
@@ -3677,7 +3674,7 @@ window.icqaVoz=(function(){
       $('bOver').hidden=false;icqaPalletTutorial($('bTut'),'b');
       $('bMGo').addEventListener('click',function(){$('bOver').hidden=true;startBin(k)});$('bMExit').addEventListener('click',exitGame);$('bOver').scrollTop=0;return}
     $('bCard').innerHTML='<h3>Missão '+r.m+' de 6'+(r.parts?' · bin '+r.part+' de '+r.parts:'')+(retry?' (de novo)':'')+'</h3><p><b>'+r.title+'</b></p><p>'+r.goal+'</p><p>O coletor não avisa quando você erra: os erros aparecem no resultado final.</p><p><button type="button" id="bMGo">Iniciar missão</button> <button type="button" id="bMExit">Sair</button></p>';
-    $('bOver').hidden=false;icqaVoz.missao($('bCard'),'b',r.m,retry);
+    $('bOver').hidden=false;icqaVoz.missao($('bCard'),'b',r.m);
     $('bMGo').addEventListener('click',function(){$('bOver').hidden=true;if(S.al)startBin(k);else askBoard(k,false)});
     $('bMExit').addEventListener('click',exitGame);
     $('bMGo').focus();
@@ -4852,26 +4849,22 @@ window.icqaVoz=(function(){
   function end(){
     clearTimers();S.over=true;
     var bph=rate(),q=S.done?(S.done-S.err.count)/S.done*100:100,nb=bph>best();if(nb)saveBest(bph);
-    var e=S.err,tips=[];
+    var e=S.err,tips=[],tq=[];
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
-    if(e.prio)tips.push('Prioridade errada: com dois códigos de níveis diferentes, siga a progressão de ASIN (LPN, X00, B00, EAN, ISBN, UPC) e olhe os 6 lados para achar todos.');
+    if(e.prio)tq.push('Prioridade errada: com dois códigos de níveis diferentes, siga a progressão de ASIN (LPN, X00, B00, EAN, ISBN, UPC) e olhe os 6 lados para achar todos.');
     var pc=(S.log||[]).reduce(function(a,x){return a+(x.pouco||0)},0);if(pc)tips.push('Lados do produto: em '+pc+(pc>1?' produtos':' produto')+', você não olhou os 6 lados. Antes de bipar, sempre gire e olhe os 6 lados do produto (nos mais finos, a frente e o verso): pode haver um código de maior prioridade ou dois do mesmo nível.');
-    if((S.log||[]).some(function(x){return x.notes.some(function(n){return /sem bipar/.test(n)})}))tips.push('Item sem bipar: o coletor deixa finalizar o bin mesmo assim, e a contagem sai errada. Antes de finalizar, confira se você bipou todos os itens.');
-    if(e.same)tips.push('Dois códigos do mesmo nível: não escolha um. Abra o andon de múltiplos códigos escaneáveis e cole um adesivo visível no bin.');
+    if((S.log||[]).some(function(x){return x.notes.some(function(n){return /sem bipar/.test(n)})}))tq.push('Item sem bipar: o coletor deixa finalizar o bin mesmo assim, e a contagem sai errada. Antes de finalizar, confira se você bipou todos os itens.');
+    if(e.same)tq.push('Dois códigos do mesmo nível: não escolha um. Abra o andon de múltiplos códigos escaneáveis e cole um adesivo visível no bin.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
     if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito, inseguro de contar, etiqueta do produto ilegível ou dois códigos do mesmo nível, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
-    if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
-    if(e.time)tips.push('Tempo esgotado: a meta da CC é 30 BPH, cerca de 2 minutos por bin.');
-    tips.push('Meta da CC: 30 BPH e 99,7% de qualidade. O que baixa a qualidade: bipar o código fora da progressão de ASIN, bipar um produto com dois códigos do mesmo nível e o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
-    if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
-    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<30?' (abaixo da meta de 30)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Prioridade errada</dt><dd>'+e.prio+'</dd><dt>Mesmo nível sem andon</dt><dd>'+e.same+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
+    if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
+    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<30?' (abaixo da meta de 30)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Prioridade errada</dt><dd>'+e.prio+'</dd><dt>Mesmo nível sem andon</dt><dd>'+e.same+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
     var bad=(S.log||[]).filter(function(x){return x.notes.length});
-    if(bad.length)h=h.replace(/<ul>$/,'')+'<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h=h.replace(/(<h4>Para melhorar<\/h4>)?<ul>$/,'')+'<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    tips.forEach(function(t){h+='<li>'+t+'</li>'});
-    h+='</ul>'+LG+'<p><button type="button" id="kAgain">Jogar de novo</button> <button type="button" id="kClose">Fechar</button> <a href="#cc">Rever o treinamento CC</a></p>';
+    if(bad.length)h+='<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol>';
+    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h+='<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol>';
+    h+=icqaMelhora({j:'CC',bph:bph,meta:30,q:q,mq:99.7,tips:tips,tq:tq,time:e.time,regra:'bipar o código fora da progressão de ASIN, bipar um produto com dois códigos do mesmo nível e o erro de contagem',min:'cerca de 2 minutos por bin'})+LG+'<p><button type="button" id="kAgain">Jogar de novo</button> <button type="button" id="kClose">Fechar</button> <a href="#cc">Rever o treinamento CC</a></p>';
     $('kCard').innerHTML=h;$('kOver').hidden=false;
     $('kAgain').addEventListener('click',start);$('kClose').addEventListener('click',exitGame);$('kAgain').focus();
   }
@@ -4883,7 +4876,7 @@ window.icqaVoz=(function(){
       $('kOver').hidden=false;icqaPalletTutorial($('kTut'),'k');
       $('kMGo').addEventListener('click',function(){$('kOver').hidden=true;startBin(k)});$('kMExit').addEventListener('click',exitGame);$('kOver').scrollTop=0;return}
     $('kCard').innerHTML='<h3>Missão '+r.m+' de 7'+(r.parts?' · bin '+r.part+' de '+r.parts:'')+(retry?' (de novo)':'')+'</h3><p><b>'+r.title+'</b></p><p>'+r.goal+'</p><p>O coletor não avisa quando você erra: os erros aparecem no resultado final.</p><p><button type="button" id="kMGo">Iniciar missão</button> <button type="button" id="kMExit">Sair</button></p>';
-    $('kOver').hidden=false;icqaVoz.missao($('kCard'),'k',r.m,retry);
+    $('kOver').hidden=false;icqaVoz.missao($('kCard'),'k',r.m);
     $('kMGo').addEventListener('click',function(){$('kOver').hidden=true;if(S.al)startBin(k);else askBoard(k,false)});
     $('kMExit').addEventListener('click',exitGame);
     $('kMGo').focus();
@@ -5713,23 +5706,19 @@ window.icqaVoz=(function(){
   function end(){
     clearTimers();S.over=true;
     var bph=rate(),q=S.done?(S.done-S.err.count)/S.done*100:100,nb=bph>best();if(nb)saveBest(bph);
-    var e=S.err,tips=[];
+    var e=S.err,tips=[],tq=[];
     if(e.bin)tips.push('Bin errado: confira no coletor a rua, o nível e o número do bin, e bipe só o código do bin certo na prateleira.');
-    if(e.qty)tips.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
+    if(e.qty)tq.push('Quantidade errada: conte item por item, sem pular, e confira antes de apertar ENT.');
     var sdv=(S.log||[]).filter(function(x){return x.sit==='nodiv'&&!x.lost}).length;if(sdv)tips.push('Bin sem divisória: você contou o bin em vez de abrir o andon. Sem o divisor, os produtos dos dois bins se misturam, e a quantidade pode sair errada. Bipe o bin e abra o andon.');
     if(e.andon>sdv)tips.push('Andon errado ou esquecido: ao ver bin ilegível, bin inexistente, bin sem divisória, item danificado, suspeita de roubo, kit desfeito ou inseguro de contar, abra o andon certo no menu do coletor (?).');
     if((S.log||[]).some(function(x){return /não colou a bolinha/.test(x.av)}))tips.push('Adesivo do andon: depois de abrir o andon, cole a bolinha no produto com o problema. É por ela que o PS acha o item.');
-    if(e.fall)tips.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
-    if(e.time)tips.push('Tempo esgotado: a meta da SRC é 100 BPH.');
-    tips.push('Meta da SRC: 100 BPH e 99,7% de qualidade. O que baixa a qualidade: só o erro de contagem. O rate é a quantidade de bins contados por hora. Bin com erro também soma, mas baixa a qualidade. Bin com andon não soma, e o tempo dele conta.');
-    if(tips.length===1)tips.unshift('Nenhum erro. Boa! Agora faça o mesmo no bin de verdade, com a mesma atenção.');
-    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(bph<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl><ul>';
+    if(e.fall)tq.push('Itens no chão: devolva os itens ao bin com cuidado e organize o bin para evitar quedas.');
+    var h='<h3>Todas as missões concluídas!</h3><dl class="gstats"><dt>Produtividade</dt><dd>'+fmt(bph)+' BPH'+(Math.round(bph*10)/10<100?' (abaixo da meta de 100)':' (dentro da meta)')+'</dd><dt>Bins contados no rate</dt><dd>'+S.ok+' de '+S.done+'</dd><dt>Qualidade</dt><dd>'+fmt(q)+'%'+(q<99.7?' (abaixo da meta)':' (dentro da meta)')+'</dd><dt>Melhor BPH neste aparelho</dt><dd>'+fmt(best())+(nb?' (novo recorde)':'')+'</dd><dt>Quantidade errada</dt><dd>'+e.qty+'</dd><dt>Andon errado ou esquecido</dt><dd>'+e.andon+'</dd><dt>Itens que caíram no chão</dt><dd>'+e.fall+'</dd><dt>Tempo esgotado</dt><dd>'+e.time+'</dd></dl>';
     var LG='<h4>Como foi cada bin</h4><ol class="klog">';(S.log||[]).forEach(function(x){var ok=!x.notes.length;LG+='<li class="'+(ok?'ok':'bad')+'"><b>Bin '+x.n+' · '+x.addr+'</b> '+(x.sit?'(situação: '+SITN[x.sit]+') ':'')+(ok?'✔ sem erros':'✖ '+x.notes.join('; '))+(x.av?' · ⚠ '+x.av:'')+' <small>('+Math.round(x.tb)+' s, '+x.rt+')</small></li>'});LG+='</ol>';
     var bad=(S.log||[]).filter(function(x){return x.notes.length});
-    if(bad.length)h=h.replace(/<ul>$/,'')+'<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h=h.replace(/(<h4>Para melhorar<\/h4>)?<ul>$/,'')+'<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol><h4>Para melhorar</h4><ul>';
-    tips.forEach(function(t){h+='<li>'+t+'</li>'});
-    h+='</ul>'+LG+'<p><button type="button" id="rAgain">Jogar de novo</button> <button type="button" id="rClose">Fechar</button> <a href="#src">Rever o treinamento SRC</a></p>';
+    if(bad.length)h+='<h4>O que deu errado ('+bad.length+(bad.length>1?' bins':' bin')+')</h4><ol class="klog">'+bad.map(function(x){return '<li class="bad"><b>Bin '+x.n+' · '+x.addr+'</b>: '+x.notes.join('; ')+'</li>'}).join('')+'</ol>';
+    var avs=(S.log||[]).filter(function(x){return x.av});if(avs.length)h+='<h4>Atenção</h4><ol class="klog">'+avs.map(function(x){return '<li><b>Bin '+x.n+' · '+x.addr+'</b>: você '+x.av+'.</li>'}).join('')+'</ol>';
+    h+=icqaMelhora({j:'SRC',bph:bph,meta:100,q:q,mq:99.7,tips:tips,tq:tq,time:e.time,regra:'só o erro de contagem'})+LG+'<p><button type="button" id="rAgain">Jogar de novo</button> <button type="button" id="rClose">Fechar</button> <a href="#src">Rever o treinamento SRC</a></p>';
     $('rCard').innerHTML=h;$('rOver').hidden=false;
     $('rAgain').addEventListener('click',start);$('rClose').addEventListener('click',exitGame);$('rAgain').focus();
   }
@@ -5737,7 +5726,7 @@ window.icqaVoz=(function(){
   function missionCard(k,retry){
     var r=ROUNDS[k];
     $('rCard').innerHTML='<h3>Missão '+r.m+' de 6'+(r.parts?' · bin '+r.part+' de '+r.parts:'')+(retry?' (de novo)':'')+'</h3><p><b>'+r.title+'</b></p><p>'+r.goal+'</p><p>O coletor não avisa quando você erra: os erros aparecem no resultado final.</p><p><button type="button" id="rMGo">Iniciar missão</button> <button type="button" id="rMExit">Sair</button></p>';
-    $('rOver').hidden=false;icqaVoz.missao($('rCard'),'r',r.m,retry);
+    $('rOver').hidden=false;icqaVoz.missao($('rCard'),'r',r.m);
     $('rMGo').addEventListener('click',function(){$('rOver').hidden=true;if(S.al)startBin(k);else askBoard(k,false)});
     $('rMExit').addEventListener('click',exitGame);
     $('rMGo').focus();
