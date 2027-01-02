@@ -1887,7 +1887,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
 :is(#jogosbc,#jogocc,#jogosrc) .game .gzone.tray.tray .gcart .gstack.gstack[data-zone="s1"]{top:30.6%!important}
 :is(#jogosbc,#jogocc,#jogosrc) .game .gzone.tray.tray .gcart .gstack.gstack[data-zone="s2"]{top:58.7%!important}
 :is(#jogosbc,#jogocc,#jogosrc) .game .gzone.tray.tray .gcart.gcart .gstack.gstack.gstack .gi{height:100%!important;max-height:none!important;width:auto!important;flex:0 1 calc(var(--cw,300px)*.13)!important;flex-basis:14%!important}
-:is(#jogosbc,#jogosrc) .gi.drag.drag{position:fixed!important;z-index:70;opacity:1;background:none!important;box-shadow:none!important;border-color:transparent!important;filter:drop-shadow(0 7px 6px rgba(0,0,0,.45))}
+:is(#jogosbc,#jogocc,#jogosrc) .gi.drag.drag{position:fixed!important;z-index:70;opacity:1;background:none!important;box-shadow:none!important;border-color:transparent!important;filter:drop-shadow(0 7px 6px rgba(0,0,0,.45))}
 #jogosbc .gi.surge{animation:surge .5s ease-out}
 @keyframes surge{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}100%{transform:none}}
 /* prateleira do corredor: módulo de 6 bins em sequência */
@@ -2991,7 +2991,7 @@ section.glocked>:not(.glock){display:none!important}section.glocked>.glock{margi
     function mede(){if(!document.contains(pr)){window.removeEventListener('resize',mede);return}cabe()}
     window.addEventListener('resize',mede);if(window.ResizeObserver)new ResizeObserver(mede).observe(q('.cjm'));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mede);
     pr.addEventListener('click',function(){vai(1)});an.addEventListener('click',function(){vai(-1)});if(pu)pu.addEventListener('click',sai);document.addEventListener('keydown',tc);
-    mostra();cabe();c.scrollTop=0;pr.focus({preventScroll:true})};
+    icqaVoz.zera();mostra();cabe();c.scrollTop=0;pr.focus({preventScroll:true})};
 })();
 </script><script>
 /* rua de alimentos: no MOD S, só no piso 1, as ruas 266 a 208 têm só alimento; da 207 até a 100 são os outros produtos (explicação do usuário) */
@@ -3047,11 +3047,12 @@ window.icqaMelhora=function(o){
   if(!q)L.push('Qualidade: a meta da '+o.j+' é '+n+'%. O que baixa a qualidade: '+o.regra+'.');
   if(!b)L.push('Ritmo: a meta da '+o.j+' é '+o.meta+' BPH'+(o.min?', '+o.min:'')+'. O rate é a quantidade de bins contados por hora. Bin com erro também soma. Bin com andon não soma, e o tempo dele conta.'+(o.time?' O tempo do bin esgotou em '+o.time+(o.time>1?' bins.':' bin.'):''));
   return (b?'<p><b>Você bateu a meta de BPH. Boa!</b></p>':q?'<p><b>Você bateu a meta de qualidade. Boa!</b></p>':'')+'<h4>Para melhorar</h4><ul>'+L.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'};
-/* voz das missões e do "Como jogar": nunca toca sozinha, só quando a pessoa aperta o botão (pedido do usuário); para ao começar, sair ou trocar de aba */
+/* voz das missões e do "Como jogar": só começa quando a pessoa aperta o botão (pedido do usuário); para ao começar, sair ou trocar de aba.
+   No "Como jogar", depois do primeiro "Ouvir", as próximas telas tocam sozinhas, até a pessoa apertar "Parar" */
 window.icqaVoz=(function(){
   var VOZ=['01-d6162ac9','02-00bcce69','03-56f7020e','04-5d783cb3','05-dd819a82','06-0204e54d','07-deaa57a1','08-5772184d','09-9bc8443b','10-0b3e25e1','11-96596275','12-71d98a96','13-d5bb3174','14-cccbdcfb','15-702ed1d8'];
   /* missão de cada jogo -> gravação (os textos iguais usam a mesma) */
-  var Q={b:[1,2,3,4,5,6],k:[7,8,9,3,4,5,10],r:[11,12,3,13,14,15]},a=new Audio(),bt=null,tm=0,rot='Ouvir a missão',fim='Parar o áudio';
+  var Q={b:[1,2,3,4,5,6],k:[7,8,9,3,4,5,10],r:[11,12,3,13,14,15]},a=new Audio(),bt=null,tm=0,rot='Ouvir a missão',fim='Parar o áudio',seg=false;
   /* "Como jogar": passo de cada jogo -> gravação. Passo sem gravação não mostra o botão */
   var COMO={1:'01-cc764ae4',2:'02-a012a0e7',3:'03-514c1525',4:'04-04ab649d',5:'05-91ad4fe0',6:'06-3dafcf78',7:'07-a1bd3a4a',8:'08-b2a3b6bd',9:'09-eab8b51b',10:'10-cd029098',11:'11-bc44f35b',12:'12-310cdd8e',13:'13-5901619d',14:'14-afedb7c7',15:'15-9e866a13',16:'16-15017f4c',17:'17-da255529',18:'18-e5ad4812',19:'19-58ae0f25',20:'20-1e74c5e0',21:'21-926e714d',22:'22-8c970f26',23:'23-e9213f58'};
   var C={b:[1,2,3,4,5,7,8,9,10,11,12,6],k:[1,2,3,4,5,13,14,15,16,17,18,19,6],r:[1,2,3,4,5,20,21,22,23,11,12,6]};
@@ -3065,10 +3066,10 @@ window.icqaVoz=(function(){
     clearInterval(tm);tm=setInterval(function(){if(!bt||!bt.isConnected||!bt.getClientRects().length||document.hidden)para()},150);
   }
   ['play','playing','pause','ended'].forEach(function(e){a.addEventListener(e,function(){if(e==='ended')clearInterval(tm);pinta()})});
-  return {audio:a,para:para,como:function(b,j,i){
+  return {audio:a,para:para,zera:function(){seg=false},como:function(b,j,i){
     var v=COMO[C[j][i]];para();bt=null;b.style.visibility=v?'':'hidden';if(!v)return;
-    bt=b;rot='Ouvir';fim='Parar';b.onclick=function(){if(!a.paused&&!a.ended)para();else toca()};
-    a.src='midia/como-'+v+'.mp3';pinta();
+    bt=b;rot='Ouvir';fim='Parar';b.onclick=function(){if(!a.paused&&!a.ended){seg=false;para()}else{seg=true;toca()}};
+    a.src='midia/como-'+v+'.mp3';pinta();if(seg)toca();
   },missao:function(card,j,m){
     var n=Q[j]&&Q[j][m-1];if(!n)return;
     para();rot='Ouvir a missão';fim='Parar o áudio';bt=document.createElement('button');bt.type='button';bt.className='voz';
@@ -3563,7 +3564,7 @@ window.icqaVoz=(function(){
     var b=S.bin,p=b.phase;
     if(MODE==='src'&&p==='pick'&&(it.loc==='bin'||it.loc==='tray')&&!it.done){pickItem(it);return}
     if(p==='hand'){note('Termine o item que está na mão antes de pegar outro.');return}
-    if(p==='qty'&&MODE==='sbc'&&it.loc==='bin'){it.t=!it.t;it.el.classList.toggle('t',it.t);return}
+    if(p==='qty'&&MODE==='sbc'&&it.loc==='bin'){it.t=it.el.classList.toggle('t');return}
     if(it.loc!=='bin')drop(it,'bin')
   }
   function zoneAt(x,y,self){
@@ -4798,15 +4799,15 @@ window.icqaVoz=(function(){
       if(e.pointerType==='mouse'&&e.button!==0)return;
       e.preventDefault();
       var sx=e.clientX,sy=e.clientY,moved=false,r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,hot=null;
-      var canDrag=S.bin.phase==='return'||S.bin.phase==='final'||S.bin.phase==='pick'&&!S.bin.pal;
+      var canDrag=S.bin.phase==='return'||S.bin.phase==='final'||S.bin.phase==='pick'&&!S.bin.pal,zm=1;
       try{el.setPointerCapture(e.pointerId)}catch(_){}
       function mv(ev){
         if(!canDrag)return;
         if(!moved){
           if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<8)return;
-          moved=true;niche.style.setProperty('min-height',niche.offsetHeight+'px','important');el.classList.add('drag');el.style.width=r.width+'px';el.style.height=r.height+'px';
+          moved=true;niche.style.setProperty('min-height',niche.offsetHeight+'px','important');el.classList.add('drag');zm=el.currentCSSZoom||1;el.style.setProperty('width',r.width/zm+'px','important');el.style.setProperty('height',r.height/zm+'px','important');
         }
-        el.style.left=(ev.clientX-ox)+'px';el.style.top=(ev.clientY-oy)+'px';
+        el.style.left=(ev.clientX-ox)/zm+'px';el.style.top=(ev.clientY-oy)/zm+'px';
         var z=zoneAt(ev.clientX,ev.clientY,el);
         var h=z==='bin'?niche:null;
         if(h!==hot){if(hot)hot.classList.remove('hot');hot=h;if(hot)hot.classList.add('hot')}
@@ -5620,7 +5621,7 @@ window.icqaVoz=(function(){
     if(b.prev===undefined||v!==b.prev){
       var first=b.prev===undefined;b.prev=v;b.q='';
       if(first&&MODE==='src'){
-        b.items.forEach(function(it){it.done=false;it.counted=false;it.el.classList.remove('dn','ot','hand')});
+        b.items.forEach(function(it){it.done=false;it.counted=false;it.el.classList.remove('dn','ot','hand','t')});
         b.hand=null;b.recount=true;b.tookAll=false;b.phase='pick';b.got=0;
         var rt=$('rScr').closest('[id^=jogo]');if(rt)rt.classList.add('rcnt');$('rTake').parentNode.style.display='';
         var cn2=$('rCnt');cn2.innerHTML='<span class="kdesc2">Recontagem solicitada</span><span>Produto</span><b>'+b.desc+'</b><span>Código termina em</span><b>…'+b.want+'</b><output class="palq" aria-label="Quantidade"></output>';cn2.hidden=false;b.cntHTML=cn2.innerHTML;
@@ -5643,10 +5644,11 @@ window.icqaVoz=(function(){
       if(cur===it){b.hand=null;b.phase='pick';say('Toque em um item do bin.');ui();return}
       b.hand=null;b.phase='pick';pickItem(it);return}
     if(MODE==='src'&&p==='qty'){
-      b.items.forEach(function(x){x.el.classList.remove('hand')});it.el.classList.add('hand');
+      /* marca como na SBC: cada toque marca ou desmarca, no bin ou no carrinho */
+      it.t=it.el.classList.toggle('t');if(!it.t){note('');return}
       note('Item tocado: '+it.d.desc+' · código …'+it.d.code+'. Pedido: …'+b.want+'.','');say('Item …'+it.d.code+'. O pedido é …'+b.want+'. Conte só os iguais ao pedido.');return}
     if(p==='hand'){note('Termine o item que está na mão antes de pegar outro.');return}
-    if(p==='qty'&&MODE==='sbc'&&it.loc==='bin'){it.t=!it.t;it.el.classList.toggle('t',it.t);return}
+    if(p==='qty'&&MODE==='sbc'&&it.loc==='bin'){it.t=it.el.classList.toggle('t');return}
     if((p==='return'||p==='final')&&it.loc==='tray'){place(it,'bin');checkAllBack()}
   }
   function zoneAt(x,y,self){
